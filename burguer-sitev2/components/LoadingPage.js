@@ -33,8 +33,8 @@ function LoadingPage(){
         <DisplayMenu/>
         <Footer/>
     </Fragment>}else{
-        return<div className='h-screen bg-white grid place-content-center'>
-            <Image height={600} src={logo} alt='Logo'/>
+        return<div className='min-h-[100dvh] bg-white grid place-content-center p-8'>
+            <Image className='w-64 max-w-full h-auto' priority src={logo} alt='Logo'/>
         </div>
     }
 

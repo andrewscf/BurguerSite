@@ -65,23 +65,21 @@ function DisplayBebidas(props){
                 <h2 className='ml-3 mb-5 text-2xl text-left font-serif'><strong>Bebidas</strong></h2>
                 <div className="grid grid-cols-2 gap-3">
                     {bebidas.map((item, index) =>
-                        <div key={index} className="flex justify-center w-s bg-amber-50">
-                            <div className="aplicar-css3 w-48 h-48 bg-white border  rounded-2xl shadow">
-                                <div className='flex justify-center'><div>
-                                    <Image height={120} src={item.imagem} alt={item.nome}/>
-                                </div></div>
-                                <div>{item.nome}</div>
-                                <div className="grid grid-cols-2">
-                                    <div className="ml-3 flex items-center text-red-600"><p className={cherry.className}>{formatarPreco(item.preço)}</p></div>
-                                    <div className="grid items-end justify-items-end">
-                                        <button
-                                          type='button'
-                                          onClick={() => adicionar(index)}
-                                          aria-label={`Adicionar ${item.nome} à sacola`}
-                                          className={`grid place-items-center w-10 h-10 rounded-tl-2xl rounded-br-2xl ${adicionado === index ? 'bg-green-500' : 'bg-amareloP'}`}>
-                                            {adicionado === index ? <Check stroke='white'/> : <Plus stroke='white'/>}
-                                        </button>
-                                    </div>
+                        <div key={index} className="flex justify-center">
+                            <div className="w-full max-w-[12rem] flex flex-col bg-white border rounded-2xl shadow overflow-hidden">
+                                <div className='relative h-28 mt-2'>
+                                    {item.imagem && <Image className='object-contain' fill sizes='192px' src={item.imagem} alt={item.nome}/>}
+                                </div>
+                                <p className='px-2 mt-1 min-h-[2.5rem] flex items-center justify-center text-sm leading-tight break-words'>{item.nome}</p>
+                                <div className="mt-auto flex items-center justify-between">
+                                    <div className="ml-3 text-red-600"><p className={cherry.className}>{formatarPreco(item.preço)}</p></div>
+                                    <button
+                                      type='button'
+                                      onClick={() => adicionar(index)}
+                                      aria-label={`Adicionar ${item.nome} à sacola`}
+                                      className={`grid place-items-center w-11 h-11 rounded-tl-2xl ${adicionado === index ? 'bg-green-500' : 'bg-amareloP'}`}>
+                                        {adicionado === index ? <Check stroke='white'/> : <Plus stroke='white'/>}
+                                    </button>
                                 </div>
                             </div>
                         </div>)}

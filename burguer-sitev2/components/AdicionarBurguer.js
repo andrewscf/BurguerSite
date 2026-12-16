@@ -82,10 +82,10 @@ function AdicionarBurguer(props){
 
         <form onSubmit={onSubmitHandler}>
           <div className=" text-start">
-           <div className='relative h-80 aplicar-css6 grid place-items-center rounded-2xl -m-3'>
-             <div className='absolute top-10 left-5 h-10 w-10 rounded-full bg-white grid place-items-center' onClick={props.onClickVoltar}><ArrowLeft /></div>
+           <div className='relative h-80 aplicar-css6 grid place-items-center rounded-2xl -m-3 overflow-hidden px-4'>
+             <button type='button' aria-label='Voltar ao menu' className='absolute top-10 left-5 h-10 w-10 rounded-full bg-white grid place-items-center' onClick={props.onClickVoltar}><ArrowLeft /></button>
              <div >
-               <Image src={props.imagens.Burguer[Number(props.menuId)-1]}/>
+               <Image className='w-auto h-auto max-w-full max-h-56 object-contain' sizes='(max-width: 672px) 90vw, 600px' priority alt='' src={props.imagens.Burguer[Number(props.menuId)-1]}/>
              </div>
            </div>
            <div className='aplicar-css4 h-28 mt-3'>
@@ -102,7 +102,7 @@ function AdicionarBurguer(props){
                <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image src={hamburguer}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={hamburguer}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -118,7 +118,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image src={frango}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={frango}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -134,7 +134,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image src={calabresa}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={calabresa}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -150,7 +150,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image src={cheddar}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={cheddar}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -166,7 +166,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image src={molho}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={molho}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -182,7 +182,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image src={batata}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={batata}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -198,7 +198,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image src={coraçao}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={coraçao}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -214,7 +214,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image src={bacon}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={bacon}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -240,7 +240,7 @@ function AdicionarBurguer(props){
              <h2 className='mb-4'>Remover ingredientes</h2>
              <div className='grid grid-cols-2 m-2'>
               {props.dadosAPI2[0].burguer[Number(props.menuId)-1].ingred.map((item, index) =>
-               <div className="flex items-center mb-4">
+               <div key={index} className="flex items-center mb-4">
                  <input id={'checkbox' + index} type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"/>
                  <label htmlFor={'checkbox' + index} className="ml-2 text-sm font-medium text-gray-900 dark:text-black">Remover {item}</label>
                </div>)}

@@ -47,7 +47,7 @@ function Footer(){
     if (tela === 'sacola'){
       return(
         <ModalSacola>
-          <header className=' bg-white sticky top-0 h-10'>
+          <header className=' bg-white sticky top-0 h-10 z-10'>
             <button type='button' aria-label='Fechar sacola' className='absolute text-amareloP' onClick={fechar}><ChevronLeft height={40}/></button>
             <div className='text-amareloP text-center text-xl grid place-items-center h-10'><p className={black.className}>Sacola</p></div>
           </header>

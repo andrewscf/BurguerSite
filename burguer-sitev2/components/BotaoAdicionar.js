@@ -1,26 +1,21 @@
 import { useState } from "react"
-import { ArrowLeft, Plus, Minus } from 'lucide-react';
+import { Plus, Minus } from 'lucide-react';
 
 function BotaoAdicionar(props){
     const [numero, setNumero] = useState(1)
 
-    props.pegarNumero(numero)
-
-    function aumentar(){
-        setNumero(numero+1)
-    }
-
-    function diminuir(){
-        if (numero > 1){
-            setNumero(numero-1)}
+    function alterar(novo){
+        if (novo < 1) return
+        setNumero(novo)
+        props.pegarNumero(novo)
     }
 
     return(
         <div className='grid place-items-center'>
-             <div className='h-10 w-32 bg-white flex justify-between border border-black pt-1.5 rounded-xl'>
-               <div onClick={diminuir}><Minus/></div>
-               <div><strong>{numero}</strong></div>
-               <div onClick={aumentar}><Plus/></div>
+             <div className='h-12 w-36 bg-white flex items-center justify-between border border-black rounded-xl'>
+               <button type='button' aria-label='Diminuir quantidade' className='h-12 w-12 grid place-items-center' onClick={() => alterar(numero - 1)}><Minus/></button>
+               <div aria-live='polite'><strong>{numero}</strong></div>
+               <button type='button' aria-label='Aumentar quantidade' className='h-12 w-12 grid place-items-center' onClick={() => alterar(numero + 1)}><Plus/></button>
              </div>
            </div>
     )

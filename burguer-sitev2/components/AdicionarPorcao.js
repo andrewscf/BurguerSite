@@ -70,10 +70,10 @@ function AdicionarPorcao(props){
 
       <form onSubmit={onSubmitHandler}>
       <div className=" text-start">
-       <div className='relative h-80 aplicar-css6 grid place-items-center rounded-2xl -m-3'>
-         <div className='absolute top-10 left-5 h-10 w-10 rounded-full bg-white grid place-items-center' onClick={props.onClickVoltar}><ArrowLeft /></div>
+       <div className='relative h-80 aplicar-css6 grid place-items-center rounded-2xl -m-3 overflow-hidden px-4'>
+         <button type='button' aria-label='Voltar ao menu' className='absolute top-10 left-5 h-10 w-10 rounded-full bg-white grid place-items-center' onClick={props.onClickVoltar}><ArrowLeft /></button>
          <div>
-           <Image src={props.imagens.Porcao[Number(props.menuId)-1]}/>
+           <Image className='w-auto h-auto max-w-full max-h-56 object-contain' sizes='(max-width: 672px) 90vw, 600px' priority alt='' src={props.imagens.Porcao[Number(props.menuId)-1]}/>
          </div>
        </div>
        <div className='aplicar-css4 h-28 mt-3'>
@@ -90,7 +90,7 @@ function AdicionarPorcao(props){
                <div className="flex justify-center w-s bg-white">
                <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                        <div className='flex justify-center rounded-t-2xl'><div>
-                         <Image src={cheddar}/>
+                         <Image className='h-[4.5rem] w-24 object-contain' alt='' src={cheddar}/>
                        </div></div>
       
                        <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -106,7 +106,7 @@ function AdicionarPorcao(props){
                <div className="flex justify-center w-s bg-white">
                <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                        <div className='flex justify-center rounded-t-2xl'><div>
-                         <Image src={molho}/>
+                         <Image className='h-[4.5rem] w-24 object-contain' alt='' src={molho}/>
                        </div></div>
       
                        <div className="grid grid-cols-2 rounded-b-2xl shadow">

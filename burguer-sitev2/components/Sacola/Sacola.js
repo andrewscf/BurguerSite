@@ -104,7 +104,7 @@ function Sacola(props){
 
     return (
     <Fragment>
-        <main className="text-center bg-amber-50 h-screen"><form onSubmit={onEnviarHandler}>
+        <main className="text-center bg-amber-50 min-h-[100dvh]"><form onSubmit={onEnviarHandler}>
 
                 <p className='text-start p-5 pl-7 shadow text-stone-800'><strong>Seu pedido</strong></p>
                 <section className=" bg-white shadow">
@@ -157,7 +157,7 @@ function Sacola(props){
                         setTaxaEntrega={setTaxaEntrega}
                         />
                 </section>
-                <footer className='sticky bottom-8 bg-white p-5 grid place-content-center'>
+                <footer className='sticky bottom-0 bg-white p-5 grid place-content-center border-t'>
                     {erro && <p role='alert' className='text-red-600 text-sm pb-3'>{erro}</p>}
                     <div className={black.className}>
                         <button type='submit' disabled={enviando || sacola.length === 0} className='bg-amareloP text-gray-900 p-3 px-12 rounded shadow-lg disabled:opacity-50'>{enviando ? 'Enviando...' : `Enviar pedido · ${formatarPreco(total)}`}</button>

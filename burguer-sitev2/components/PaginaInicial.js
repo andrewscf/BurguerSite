@@ -20,7 +20,7 @@ function Painel({ titulo, onVoltar, children }){
 }
 
 function Vazio({ children }){
-    return <div className='flex h-screen justify-center place-items-center'>{children}</div>
+    return <div className='flex h-[60dvh] justify-center place-items-center'>{children}</div>
 }
 
 const ATALHOS = [

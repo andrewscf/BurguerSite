@@ -21,9 +21,9 @@ const cherry = Cherry_Bomb_One({
 
 // Cada categoria do cardápio: de onde vêm os dados, as imagens e a tela de personalização.
 const CATEGORIAS = {
-  burguer: { titulo: 'Burguers', dados: 'burguer', imagens: 'Burguer', largura: 200, posicaoImagem: 'absolute -left-2 top-6', minutos: 20, Adicionar: AdicionarBurguer },
-  dog: { titulo: 'Hot Dogs', dados: 'dogs', imagens: 'Dogs', largura: 150, posicaoImagem: 'absolute -left-2 top-6', minutos: 10, Adicionar: AdicionarDog },
-  porcao: { titulo: 'Porções', dados: 'porcao', imagens: 'Porcao', largura: 150, posicaoImagem: 'absolute -left-2 top-3', minutos: 20, Adicionar: AdicionarPorcao },
+  burguer: { titulo: 'Burguers', dados: 'burguer', imagens: 'Burguer', minutos: 20, Adicionar: AdicionarBurguer },
+  dog: { titulo: 'Hot Dogs', dados: 'dogs', imagens: 'Dogs', minutos: 10, Adicionar: AdicionarDog },
+  porcao: { titulo: 'Porções', dados: 'porcao', imagens: 'Porcao', minutos: 20, Adicionar: AdicionarPorcao },
 }
 
 function DisplayMenu(){
@@ -70,17 +70,17 @@ function DisplayMenu(){
                 aria-label={`Personalizar e adicionar ${item.nome}`}
                 onClick={() => abrir(item.id)}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(item.id) } }}
-                className='aplicar-css m-2 h-40 grid grid-cols-3 border-solid border rounded-3xl drop-shadow-md bg-white cursor-pointer'
+                className='m-2 flex min-h-[10rem] overflow-hidden border-solid border rounded-3xl drop-shadow-md bg-white cursor-pointer'
               >
-                <div className='flex items-end  rounded-l-3xl'>
-                  <Image className={categoria.posicaoImagem} src={imagens[categoria.imagens][Number(item.id)-1]} width={categoria.largura} height='auto' alt={item.nome}/>
-                  <div className='ml-4 mb-4 font-bold text-red-600 text-xl drop-shadow'><p className={cherry.className}>{formatarPreco(item.preço)}</p></div>
+                <div className='relative w-[44%] shrink-0'>
+                  {imagens[categoria.imagens][Number(item.id)-1] &&
+                    <Image className='object-contain p-2 pb-10' fill sizes='(max-width: 672px) 44vw, 290px' src={imagens[categoria.imagens][Number(item.id)-1]} alt={item.nome}/>}
+                  <div className='absolute bottom-3 left-4 font-bold text-red-600 text-xl drop-shadow'><p className={cherry.className}>{formatarPreco(item.preço)}</p></div>
                 </div>
-                <div></div>
-                <div className='flex flex-col  text-end mb-3 mr-3 justify-evenly'>
-                  <h3 className='font-bold mt-3 pb-3  drop-shadow'>{item.nome}</h3>
-                  <p className='text-xs'>{item.descri}</p>
-                  <div className='aplicar-css8 place-items-end text-green-500 text-sm'><TimerResetIcon/> <p> {categoria.minutos} min</p></div>
+                <div className='flex flex-1 min-w-0 flex-col justify-between gap-2 text-end p-3'>
+                  <h3 className='font-bold drop-shadow break-words'>{item.nome}</h3>
+                  <p className='text-xs break-words'>{item.descri}</p>
+                  <div className='flex items-center justify-end gap-1 text-green-500 text-sm'><TimerResetIcon className='w-5 h-5'/> <p>{categoria.minutos} min</p></div>
                 </div>
               </div>
             </li>

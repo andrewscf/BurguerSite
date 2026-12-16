@@ -2,3 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+
+/* Esconde a barra de rolagem das listas horizontais (categorias e adicionais). */
+.hide-scroll-bar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scroll-bar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Evita rolagem lateral caso algum conteúdo ultrapasse a largura do celular. */
+body {
+  overflow-x: hidden;
+}
