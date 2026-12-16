@@ -1,14 +1,14 @@
-import { Provider } from "react"
-import store from '../store/index'
+import Head from 'next/head'
 import Pedidos from '../components/Pedidos/Pedidos'
 
-
-
-function Home(){
-    
-
-    return <Pedidos/>
+function PaginaPedidos(){
+    return <>
+        <Head>
+            <title>Pedidos</title>
+            <meta name="robots" content="noindex, nofollow" />
+        </Head>
+        <Pedidos/>
+    </>
 }
 
-
-export default Home
+export default PaginaPedidos

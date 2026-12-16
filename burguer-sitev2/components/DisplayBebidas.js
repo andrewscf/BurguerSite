@@ -1,4 +1,6 @@
-import { Plus } from 'lucide-react'
+import { Plus, Check } from 'lucide-react'
+import { useState } from 'react'
+import { formatarPreco, paraNumero } from '../lib/pedido'
 import Image from 'next/image'
 import cocalata from '../assets/cocalata.png'
 import cocazerolata from '../assets/cocazerolata.png'
@@ -35,61 +37,54 @@ const cherry = Cherry_Bomb_One({
 
 function DisplayBebidas(props){
     const dispatch = useDispatch()
+    const [adicionado, setAdicionado] = useState(null)
 
     const imagensBebidas = [cocalata, cocazerolata, guaranalata, pepsilata, fantalaranjalata, guaranazerolata, coca600, fantalaranja600, fantauva600, guarana600, pepsi1l, coca2l, guarana2l, pepsi2l, fantalaranja2l, sprite2l, original, brahma, budweiser, skol]
 
-    for (let i = 0; i < props.dadosAPI.length; i++){ props.dadosAPI[i].imagem = imagensBebidas[i] }
+    // As fotos seguem a ordem das linhas da tabela "bebidas" no banco.
+    const bebidas = props.dadosAPI.map((item, indice) => ({ ...item, imagem: imagensBebidas[indice] }))
 
-    function onSubmitHandler(event){
-        event.preventDefault()
-        console.log(event.target[0].id)
-        const index = Number(event.target[0].id)
-        const numero = 1
-        
-    
+    function adicionar(index){
         dispatch(storeSacolaActions.addSacola({
           id: Math.random(),
-          nome: props.dadosAPI[index].nome,
+          nome: bebidas[index].nome,
           multiplicador: 1,
           extras: [],
           removidos: [],
           observaçao: '',
-          preço: Number.parseFloat((Number(props.dadosAPI[index].preço)))
-    
+          preço: paraNumero(bebidas[index].preço)
         }))
-        dispatch(storeSacolaActions.addItem(numero))
-    }
+        dispatch(storeSacolaActions.addItem(1))
 
+        setAdicionado(index)
+        setTimeout(() => setAdicionado((atual) => (atual === index ? null : atual)), 1200)
+    }
 
     return(
             <div className='bg-amber-50 m-2'>
                 <h2 className='ml-3 mb-5 text-2xl text-left font-serif'><strong>Bebidas</strong></h2>
                 <div className="grid grid-cols-2 gap-3">
-                    {props.dadosAPI.map((item, index) =>
-
-                        <form 
-                        onSubmit={onSubmitHandler}
-                        key={index}>
-                            <div className="flex justify-center w-s bg-amber-50">
-                                <div className="aplicar-css3 w-48 h-48 bg-white border  rounded-2xl shadow">
-                                    <div className='flex justify-center'><div>
-                                        <Image height={120} src={item.imagem}
-                                        alt='Imagem'/>
-                                    </div></div>
-                                    <div>{item.nome}</div>
-                                    <div className="grid grid-cols-2">
-                                        <div className="ml-3 flex items-center text-red-600"><p className={cherry.className}>R${item.preço}</p></div>
-                                        <div className="grid items-end justify-items-end">
-                                            <button type='submit' className="grid place-items-center w-10 h-10 bg-amareloP rounded-tl-2xl rounded-br-2xl"
-                                            id={index}>
-                                                <Plus stroke='white'/>
-                                            </button>
-                                        </div>
+                    {bebidas.map((item, index) =>
+                        <div key={index} className="flex justify-center w-s bg-amber-50">
+                            <div className="aplicar-css3 w-48 h-48 bg-white border  rounded-2xl shadow">
+                                <div className='flex justify-center'><div>
+                                    <Image height={120} src={item.imagem} alt={item.nome}/>
+                                </div></div>
+                                <div>{item.nome}</div>
+                                <div className="grid grid-cols-2">
+                                    <div className="ml-3 flex items-center text-red-600"><p className={cherry.className}>{formatarPreco(item.preço)}</p></div>
+                                    <div className="grid items-end justify-items-end">
+                                        <button
+                                          type='button'
+                                          onClick={() => adicionar(index)}
+                                          aria-label={`Adicionar ${item.nome} à sacola`}
+                                          className={`grid place-items-center w-10 h-10 rounded-tl-2xl rounded-br-2xl ${adicionado === index ? 'bg-green-500' : 'bg-amareloP'}`}>
+                                            {adicionado === index ? <Check stroke='white'/> : <Plus stroke='white'/>}
+                                        </button>
                                     </div>
                                 </div>
                             </div>
-                        </form>)}
-            
+                        </div>)}
                 </div>
             </div>
     )

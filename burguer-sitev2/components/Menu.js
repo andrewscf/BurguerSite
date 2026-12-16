@@ -1,4 +1,4 @@
-'user client'
+'use client'
 
 import burguerIcon from '../assets/BurguerIcon.jpg'
 import bebidasIcon from '../assets/BebidasIcon.jpg'
@@ -9,8 +9,7 @@ import invBebidasIcon from '../assets/InvBebidasIcon.jpg'
 import invBurguerIcon from '../assets/InvBurguerIcon.jpg'
 import invFriesIcon from '../assets/InvFriesIcon.jpg'
 import Image from 'next/image'
-import { useDispatch } from 'react-redux/es/exports'
-import { useSelector } from 'react-redux/es/hooks/useSelector'
+import { useDispatch, useSelector } from 'react-redux'
 import { storeControlActions } from '../store/storeControl-slice'
 import { ChevronLeft } from 'lucide-react'
 import { Lilita_One } from 'next/font/google'
@@ -21,56 +20,45 @@ const black = Lilita_One({
   weight: ['400']
 })
 
+const CATEGORIAS = [
+  { id: 'burguer', nome: 'Burguers', icone: burguerIcon, iconeAtivo: invBurguerIcon },
+  { id: 'dog', nome: 'Hot Dogs', icone: hotIcon, iconeAtivo: invHotIcon },
+  { id: 'porcao', nome: 'Porções', icone: friesIcon, iconeAtivo: invFriesIcon },
+  { id: 'bebidas', nome: 'Bebidas', icone: bebidasIcon, iconeAtivo: invBebidasIcon },
+]
+
 function Menu(props){
     const dispatch = useDispatch()
-    let valorMenu = ''
-    if (props.carregado){
-     valorMenu = useSelector(state => state.storeControl.valorMenu)}
-    
+    const valorMenu = useSelector(state => state.storeControl.valorMenu)
 
-    function onClickBurguerHandler(){
-      dispatch(storeControlActions.alterValorMenu('burguer'))
+    function escolher(id){
+      dispatch(storeControlActions.alterValorMenu(id))
     }
-    function onClickDogHandler(){
-      dispatch(storeControlActions.alterValorMenu('dog'))
-    }
-    function onClickPorcaoHandler(){
-      dispatch(storeControlActions.alterValorMenu('porcao'))
-    }
-    function onClickBebidasHandler(){
-      dispatch(storeControlActions.alterValorMenu('bebidas'))
-    }
-    function onClickVoltarHandler(){
-      dispatch(storeControlActions.alterValorMenu(''))
-    }
-    
+
     return <div className=' bg-amber-50'>
       {(valorMenu === '') && <CarouselDefault carregado={props.carregado}/>}
-      
-    {(valorMenu === '') ? <h2 className='mt-2 ml-5 text-2xl text-left font-serif'><strong>Menu</strong></h2>: <header className='z-10 bg-white sticky top-0 h-10'>
-            <div className='absolute text-amareloP' onClick={onClickVoltarHandler} ><ChevronLeft height={40}/></div>
+
+      {(valorMenu === '') ? <h2 className='mt-2 ml-5 text-2xl text-left font-serif'><strong>Menu</strong></h2>: <header className='z-10 bg-white sticky top-0 h-10'>
+            <button type='button' aria-label='Voltar ao início' className='absolute text-amareloP' onClick={() => escolher('')}><ChevronLeft height={40}/></button>
             <div className='text-amareloP text-center text-xl grid place-items-center h-10'><p className={black.className}>Menu</p></div>
         </header>}
     <div className='flex overflow-x-scroll pb-10 hide-scroll-bar gap-5'>
       <div className=' flex flex-nowrap '>
-        
-        <div className={('burguer' === valorMenu) ? 'flex-col m-3 h-22 w-28 bg-amareloP rounded-xl shadow ': 'flex-col m-3 h-22 w-28 bg-white rounded-xl shadow '} onClick={onClickBurguerHandler} >
-          <Image className='relative rounded-xl ml-1.5' priority={true} width={100} src={('burguer' === valorMenu) ? invBurguerIcon : burguerIcon} alt='Imagem'/>
-          <p className={('burguer' === valorMenu ? 'whitespace-nowrap text-white drop-shadow': 'whitespace-nowrap text-amareloP drop-shadow')}><strong>Burguers</strong></p>
-
-        </div>
-        <div className={('dog' === valorMenu) ? 'flex-col m-3 h-22 w-28 bg-amareloP rounded-xl shadow ': 'flex-col m-3 h-22 w-28 bg-white rounded-xl shadow '} onClick={onClickDogHandler}>
-          <Image className='relative rounded-xl ml-1.5'  width={100} src={('dog' === valorMenu) ? invHotIcon : hotIcon} alt='Imagem'/>
-          <p className={('dog' === valorMenu ? 'whitespace-nowrap text-white drop-shadow': 'whitespace-nowrap text-amareloP drop-shadow')}><strong>Hot Dogs</strong></p>
-        </div>
-        <div className={('porcao' === valorMenu) ? 'flex-col m-3 h-22 w-28 bg-amareloP rounded-xl shadow ': 'flex-col m-3 h-22 w-28 bg-white rounded-xl shadow '} onClick={onClickPorcaoHandler}>
-          <Image className='relative rounded-xl ml-1.5' width={100} src={('porcao' === valorMenu) ? invFriesIcon : friesIcon} alt='Imagem'/>
-          <p className={('porcao' === valorMenu ? 'whitespace-nowrap text-white drop-shadow': 'whitespace-nowrap text-amareloP drop-shadow')}><strong>Porções</strong></p>
-        </div>
-        <div className={('bebidas' === valorMenu) ? 'flex-col m-3 h-22 w-28 bg-amareloP rounded-xl shadow ': 'flex-col m-3 h-22 w-28 bg-white rounded-xl shadow '} onClick={onClickBebidasHandler}>
-          <Image className='relative rounded-xl ml-1.5' width={100} src={('bebidas' === valorMenu) ? invBebidasIcon : bebidasIcon} alt='Imagem'/>
-          <p className={('bebidas' === valorMenu ? 'whitespace-nowrap text-white drop-shadow': 'whitespace-nowrap text-amareloP drop-shadow')}><strong>Bebidas</strong></p>
-        </div>
+        {CATEGORIAS.map((categoria, indice) => {
+          const ativa = categoria.id === valorMenu
+          return (
+            <button
+              type='button'
+              key={categoria.id}
+              aria-pressed={ativa}
+              onClick={() => escolher(categoria.id)}
+              className={ativa ? 'flex-col m-3 h-22 w-28 bg-amareloP rounded-xl shadow ' : 'flex-col m-3 h-22 w-28 bg-white rounded-xl shadow '}
+            >
+              <Image className='relative rounded-xl ml-1.5' priority={indice === 0} width={100} src={ativa ? categoria.iconeAtivo : categoria.icone} alt=''/>
+              <p className={ativa ? 'whitespace-nowrap text-white drop-shadow' : 'whitespace-nowrap text-amareloP drop-shadow'}><strong>{categoria.nome}</strong></p>
+            </button>
+          )
+        })}
       </div>
     </div>
   </div>

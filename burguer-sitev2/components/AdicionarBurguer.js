@@ -41,7 +41,6 @@ function AdicionarBurguer(props){
       let listvar = [...listaAdicionados]
       listvar.splice(i, 1)
       setListaAdicionados(listvar)
-      console.log(ind, i , listaAdicionados.splice(i, 1))
       setAddPreço(addPreço - listaDeAdicionais[ind-1])
     }else{
       setListaAdicionados([...listaAdicionados, ind])
@@ -88,7 +87,6 @@ function AdicionarBurguer(props){
              <div >
                <Image src={props.imagens.Burguer[Number(props.menuId)-1]}/>
              </div>
-             <div className='absolute left-80 bottom-2 p-1 bg-white rounded-full text-center'>Ver imagem real</div>
            </div>
            <div className='aplicar-css4 h-28 mt-3'>
              <div>
@@ -242,17 +240,17 @@ function AdicionarBurguer(props){
              <h2 className='mb-4'>Remover ingredientes</h2>
              <div className='grid grid-cols-2 m-2'>
               {props.dadosAPI2[0].burguer[Number(props.menuId)-1].ingred.map((item, index) =>
-               <div class="flex items-center mb-4">
-                 <input id={'checkbox' + index} type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"/>
-                 <label for={'checkbox' + index} class="ml-2 text-sm font-medium text-gray-900 dark:text-black">Remover {item}</label>
+               <div className="flex items-center mb-4">
+                 <input id={'checkbox' + index} type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"/>
+                 <label htmlFor={'checkbox' + index} className="ml-2 text-sm font-medium text-gray-900 dark:text-black">Remover {item}</label>
                </div>)}
           
              </div>
            </div>
            <div className='h-30'>
              <h2 className='mt-7'>Observações</h2>
-             <div class="m-2">
-                   <textarea id="about" name="about" rows="3" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"></textarea>
+             <div className="m-2">
+                   <textarea id="about" name="about" rows="3" className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"></textarea>
                  </div>
              </div>
            <footer className='border h-28 sticky bottom-0 grid grid-cols-2 bg-white'>

@@ -1,17 +1,17 @@
-
-import { ShoppingBag, UserCircle, Home } from 'lucide-react';
+import { ShoppingBag, Home, MessageCircle, ChevronLeft } from 'lucide-react';
 import Image from 'next/image'
 import './DisplayMenu.css'
 import { useState } from 'react';
 import ModalSacola from './ModalSacola';
 import Sacola from './Sacola/Sacola';
-import { Provider } from 'react-redux';
+import { Provider, useDispatch, useSelector } from 'react-redux';
 import store from '../store';
-import { ChevronLeft } from 'lucide-react'
-import { useSelector } from 'react-redux';
-import { Lilita_One } from '@next/font/google'
+import { Lilita_One } from 'next/font/google'
 import Modal from './Modal';
 import whatsappIcon from '../assets/whatsapp.png'
+import { storeSacolaActions } from '../store/storeSacola-slice'
+import { storeControlActions } from '../store/storeControl-slice'
+import { formatarPreco, linkWhatsApp, montarMensagemWhatsApp } from '../lib/pedido'
 
 const black = Lilita_One({
   subsets: ['latin'],
@@ -19,87 +19,81 @@ const black = Lilita_One({
 })
 
 function Footer(){
-    const [loadStore, setLoadStore] = useState('false')
+    const dispatch = useDispatch()
+    const [tela, setTela] = useState('')
+    const [ultimoPedido, setUltimoPedido] = useState(null)
 
     const numero = useSelector(state => state.storeSacola.numeroItens)
+    const total = useSelector(state => state.storeSacola.sacola.reduce((soma, item) => soma + item.preço, 0))
 
-    function onClickEnviarHandler(){
-      setLoadStore('envio')
+    // Chamado pela sacola depois de tentar registrar o pedido.
+    function onPedidoEnviado(pedido, salvo){
+      setUltimoPedido({ pedido, salvo })
+      setTela('envio')
+      // Pedido já registrado na loja: a sacola pode ser esvaziada.
+      if (salvo) dispatch(storeSacolaActions.limparSacola())
     }
 
-    function onClickSacolaHandler(){
-      setLoadStore('sacola')
+    function fechar(){
+      setTela('')
     }
 
-    function onClickVoltarHandler(){
-      setLoadStore('false')
+    function aoAbrirWhatsApp(){
+      // Se o registro online falhou, só esvazia a sacola quando o cliente de fato mandou pelo WhatsApp.
+      if (!ultimoPedido?.salvo) dispatch(storeSacolaActions.limparSacola())
+      fechar()
     }
 
-    if (loadStore==='sacola'){
+    if (tela === 'sacola'){
       return(
         <ModalSacola>
           <header className=' bg-white sticky top-0 h-10'>
-            <div className='absolute text-amareloP' onClick={onClickVoltarHandler}><ChevronLeft height={40}/></div>
+            <button type='button' aria-label='Fechar sacola' className='absolute text-amareloP' onClick={fechar}><ChevronLeft height={40}/></button>
             <div className='text-amareloP text-center text-xl grid place-items-center h-10'><p className={black.className}>Sacola</p></div>
-        </header>
-          <Provider store={store}><Sacola onClickEnviarHandler={onClickEnviarHandler}/></Provider>
+          </header>
+          <Provider store={store}><Sacola onPedidoEnviado={onPedidoEnviado}/></Provider>
         </ModalSacola>
       )
     }
-    if (loadStore==='envio'){
+
+    if (tela === 'envio' && ultimoPedido){
+      const link = linkWhatsApp(montarMensagemWhatsApp(ultimoPedido.pedido))
       return(
         <Modal>
           <div>
-            <p className=' text-2xl m-5'>Seu pedido foi enviado!</p>
-            <p>Estamos em fase de testes, confirme o recebimento do seu pedido pelo whatsapp</p>
-            <div className='grid place-items-center'><a className='bg-green-500 w-40 p-4 my-7 rounded-xl grid grid-cols-3 shadow' href='http://wa.me/51992935657' onClick={onClickVoltarHandler}>
-            <Image height={35} src={whatsappIcon} alt='Imagem'/>
-              <p className=' text-sm grid'><strong>Enviar mensagem</strong></p>
-            </a></div>
-
+            <p className=' text-2xl m-5'>{ultimoPedido.salvo ? 'Pedido registrado!' : 'Falta só um passo'}</p>
+            <p>
+              {ultimoPedido.salvo
+                ? 'Envie o resumo pelo WhatsApp para a loja confirmar seu pedido.'
+                : 'Não conseguimos registrar o pedido online agora. Envie o resumo pelo WhatsApp para fazer o pedido.'}
+            </p>
+            <div className='grid place-items-center'>
+              <a className='bg-green-500 w-56 p-4 mt-7 mb-3 rounded-xl grid grid-cols-3 shadow' href={link} target='_blank' rel='noopener noreferrer' onClick={aoAbrirWhatsApp}>
+                <Image height={35} src={whatsappIcon} alt=''/>
+                <p className=' text-sm grid col-span-2 place-items-center'><strong>Enviar pelo WhatsApp</strong></p>
+              </a>
+              <button type='button' className='text-sm text-gray-500 underline p-2' onClick={fechar}>Fechar</button>
+            </div>
           </div>
-          
         </Modal>
       )
-    } else{
+    }
 
     return <footer className='sticky bottom-0'>
-      <div className='flex justify-evenly p-4 bg-white'>
-        <div><Home stroke='#3B3F43'/></div>
-        <div className='relative rounded-full ' onClick={onClickSacolaHandler}>
-          <ShoppingBag stroke='rgb(220 38 38)'/>
-          <div className='absolute text-xs bottom-5 left-5 font-bold text-red-600 rounded-full  p-0.5'>
+      <div className='flex justify-evenly items-center p-4 bg-white'>
+        <button type='button' aria-label='Voltar ao início' onClick={() => dispatch(storeControlActions.alterValorMenu(''))}><Home stroke='#3B3F43'/></button>
+        <button type='button' aria-label={`Abrir sacola, ${numero} ${numero === 1 ? 'item' : 'itens'}`} className='relative flex items-center gap-2' onClick={() => setTela('sacola')}>
+          <span className='relative'>
+            <ShoppingBag stroke='rgb(220 38 38)'/>
+            <span className='absolute text-xs bottom-5 left-5 font-bold text-red-600 rounded-full  p-0.5'>
               {numero}
-            </div>
-        </div>
-        <div><UserCircle stroke='#3B3F43'/></div>
-
+            </span>
+          </span>
+          {numero > 0 && <span className='text-sm font-bold text-red-600'>{formatarPreco(total)}</span>}
+        </button>
+        <a href={linkWhatsApp()} target='_blank' rel='noopener noreferrer' aria-label='Falar com a loja pelo WhatsApp'><MessageCircle stroke='#3B3F43'/></a>
       </div>
-  </footer>}
+  </footer>
 }
 
 export default Footer
-
-/*
-<div>
-      <div className='aplicar-css2 absolute rounded-full bg-slate-50 top-1 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
-        <div className='absolute bottom-2 left-2 bg-amber-100 rounded-full h-16 w-16 ' onClick={onClickSacolaHandler}>
-          <div className='absolute top-5 left-5 flex justify-center'>
-            <ShoppingBag stroke='#f2bc57'/>
-            <div className='absolute text-xs bottom-5 left-5 font-bold text-amareloP'>
-              {numero}
-            </div>
-          </div>
-          <div className='absolute right-32 top-12'>
-            <Home stroke='#3B3F43'/>
-          </div>
-          <div className='absolute left-32 top-12'>
-            <UserCircle stroke='#3B3F43'/>
-          </div>
-      </div>
-      
-      </div>
-    
-    </div>
-
-*/

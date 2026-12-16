@@ -1,150 +1,103 @@
-import { Megaphone, Vegan, ArrowBigUp, Table, Clock5,ChevronLeft, ArrowLeft } from 'lucide-react'
+import { Megaphone, Vegan, ArrowBigUp, Table, Clock5, ArrowLeft } from 'lucide-react'
 import whatsappIcon from '../assets/whatsapp.png'
 import instagramIcon from '../assets/instagram.png'
 import facebookIcon from '../assets/facebook.png'
 import Image from 'next/image'
 import { useState } from 'react'
 import Modal from './Modal'
-import { Lilita_One } from '@next/font/google'
+import { NEGOCIO, BAIRROS, HORARIOS, DIAS_SEMANA } from '../lib/config'
+import { statusLoja } from '../lib/horario'
+import { formatarPreco, linkWhatsApp } from '../lib/pedido'
 
-const black = Lilita_One({
-  subsets: ['latin'],
-  weight: ['400']
-})
+function Painel({ titulo, onVoltar, children }){
+    return <Modal>
+        <button type='button' aria-label='Voltar' className='absolute top-10 left-5 h-10 w-10 rounded-full bg-white grid place-items-center' onClick={onVoltar}><ArrowLeft /></button>
+        <div>
+            <h2 className=' text-2xl'>{titulo}</h2>
+            {children}
+        </div>
+    </Modal>
+}
+
+function Vazio({ children }){
+    return <div className='flex h-screen justify-center place-items-center'>{children}</div>
+}
+
+const ATALHOS = [
+    { id: 'promocao', texto: 'Promoções do dia', Icone: Megaphone, cor: 'bg-red-500' },
+    { id: 'vege', texto: 'Opções vegetarianas', Icone: Vegan, cor: 'bg-green-500' },
+    { id: 'taxas', texto: 'Taxas de entrega', Icone: Table, cor: 'bg-cyan-400' },
+    { id: 'horas', texto: 'Horários de atendimento', Icone: Clock5, cor: 'bg-blue-400' },
+]
 
 function PaginaInicial(){
     const [ pagina, setPagina ] = useState('')
+    const voltar = () => setPagina('')
+    const status = statusLoja()
 
-    if (pagina == 'promoçao'){
-
-        return <Modal>
-            <div className='absolute top-10 left-5 h-10 w-10 rounded-full bg-white grid place-items-center' onClick={()=> setPagina('')}><ArrowLeft /></div>
-             <div ></div>
-            <div>
-                <h2 className=' text-2xl'>Promoções do dia</h2>
-                <div className='flex h-screen justify-center place-items-center'>
-                    Sem promoções no momento
-                </div>
-
-            </div>
-        </Modal>
+    if (pagina === 'promocao'){
+        return <Painel titulo='Promoções do dia' onVoltar={voltar}>
+            <Vazio>Sem promoções no momento</Vazio>
+        </Painel>
     }
-    if (pagina == 'taxas'){
 
-        return <Modal>
-        <div className='absolute top-10 left-5 h-10 w-10 rounded-full bg-white grid place-items-center' onClick={()=> setPagina('')}><ArrowLeft /></div>
-         <div ></div>
-        <div>
-            <h2 className=' text-2xl'>Taxas de Entrega</h2>
-            
+    if (pagina === 'vege'){
+        return <Painel titulo='Opções vegetarianas' onVoltar={voltar}>
+            <Vazio>Em breve</Vazio>
+        </Painel>
+    }
+
+    if (pagina === 'taxas'){
+        return <Painel titulo='Taxas de entrega' onVoltar={voltar}>
             <div className='grid grid-cols-2 gap-5 mt-10 mb-10'>
-                <p>Bela vista</p>
-                <p>R$ 7,00</p>
-                <p>Centro</p>
-                <p>R$ 7,00</p>
-                <p>Cidade Alta</p>
-                <p>R$ 7,00</p>
-                <p>Cidade Baixa</p>
-                <p>R$ 7,00</p>
-                <p>Centro</p>
-                <p>R$ 7,00</p>
-                <p>Poço 5</p>
-                <p>R$ 7,00</p>
-                <p>Vila Julieta</p>
-                <p>R$ 7,00</p>
-                <p>Vila Motta</p>
-                <p>R$ 7,00</p>
-                <p>Vila Nova</p>
-                <p>R$ 7,00</p>
-                <p>Charrua</p>
-                <p>R$ 8,00</p>
-                <p>São josé</p>
-                <p>R$ 8,00</p>
-                <p>Regilney</p>
-                <p>R$ 8,00</p>
-                <p>Santo Antônio</p>
-                <p>R$ 12,00</p>
-
-
+                {BAIRROS.map(bairro => <div className='contents' key={bairro.nome}>
+                    <p>{bairro.nome}</p>
+                    <p>{formatarPreco(bairro.taxa)}</p>
+                </div>)}
             </div>
-            
-
-        </div>
-    </Modal>
+        </Painel>
     }
-    if (pagina == 'vege'){
 
-        return <Modal>
-        <div className='absolute top-10 left-5 h-10 w-10 rounded-full bg-white grid place-items-center' onClick={()=> setPagina('')}><ArrowLeft /></div>
-         <div ></div>
-        <div>
-            <h2 className=' text-2xl'>Opções Vegetarianas</h2>
-            <div className='flex h-screen justify-center place-items-center'>
-                Em breve
-            </div>
-
-        </div>
-    </Modal>
-    }
-    if (pagina == 'horas'){
-
-        return <Modal>
-        <div className='absolute top-10 left-5 h-10 w-10 rounded-full bg-white grid place-items-center' onClick={()=> setPagina('')}><ArrowLeft /></div>
-         <div ></div>
-        <div>
-            <h2 className=' text-2xl'>Horários de atendimento</h2>
-            
+    if (pagina === 'horas'){
+        return <Painel titulo='Horários de atendimento' onVoltar={voltar}>
             <div className='grid grid-cols-2 gap-5 mt-10 mb-10'>
-                <p>Segunda</p>
-                <p>-</p>
-                <p>Terça</p>
-                <p>17:00 - 23:30</p>
-                <p>Quarta</p>
-                <p>17:00 - 23:30</p>
-                <p>Quinta</p>
-                <p>17:00 - 23:30</p>
-                <p>Sexta</p>
-                <p>17:00 - 23:30</p>
-                <p>Sábado</p>
-                <p>17:00 - 23:30</p>
-                <p>Domingo</p>
-                <p>17:00 - 23:30</p>
-
-
+                {HORARIOS.map((horario, dia) => <div className='contents' key={dia}>
+                    <p>{DIAS_SEMANA[dia]}</p>
+                    <p>{horario ? `${horario.abre} - ${horario.fecha}` : 'Fechado'}</p>
+                </div>)}
             </div>
-            
-
-        </div>
-    </Modal>
+        </Painel>
     }
-    if(pagina === ''){
+
+    const redes = [
+        { href: linkWhatsApp(), icone: whatsappIcon, nome: 'WhatsApp' },
+        NEGOCIO.facebook && { href: NEGOCIO.facebook, icone: facebookIcon, nome: 'Facebook' },
+        NEGOCIO.instagram && { href: NEGOCIO.instagram, icone: instagramIcon, nome: 'Instagram' },
+    ].filter(Boolean)
 
     return <div className='h-4/5'>
-    <div className='grid grid-rows-2 bg-amareloP'><div className='flex justify-center'><ArrowBigUp/><ArrowBigUp/><ArrowBigUp/></div><p>Acesse o menu</p></div> 
-  
-  <div className='grid grid-cols-2 h-72 m-3 gap-3'>
-      <div className='grid grid-rows-2 border border-blue-100 place-items-center bg-red-500' onClick={() => setPagina('promoçao')}><div className='flex justify-center'><Megaphone stroke='white' width="35" height="35"/></div><p className='text-white'>Promoções do dia</p>
-      </div>
-      <div className='grid grid-rows-2 border border-blue-100 place-items-center bg-green-500' onClick={() => setPagina('vege')}><div><Vegan stroke='white' width="35" height="35"/></div><p className='text-white'>Opções vegetarianas</p></div>
-      <div className='grid grid-rows-2 border border-blue-100 place-items-center bg-cyan-400' onClick={() => setPagina('taxas')}><div><Table stroke='white' width="35" height="35"/></div><p className='text-white'>Taxas de entrega</p></div>
-      <div className='grid grid-rows-2 border border-blue-100 place-items-center bg-blue-400' onClick={() => setPagina('horas')}><div><Clock5 stroke='white' width="35" height="35"/></div><p className='text-white'>Horários de atendimento</p></div>
-  </div>
-  <div className='mt-5'>
-    <p>Redes sociais</p>
-    <div className='flex justify-evenly m-5'>
-        <a href="http://wa.me/51992935657">
-            <Image height={50} src={whatsappIcon} alt='Imagem'/>
-        </a>
-        <a href="http://">
-            <Image height={50} src={facebookIcon} alt='Imagem'/>
-        </a>
-        <a href="">
-            <Image height={50} src={instagramIcon} alt='Imagem'/>
-        </a>
-    </div>
-  </div>
-  </div>}
+        <p className={`py-2 text-sm text-white ${status.aberto ? 'bg-green-600' : 'bg-red-600'}`} role='status'>{status.texto}</p>
+        <div className='grid grid-rows-2 bg-amareloP'><div className='flex justify-center'><ArrowBigUp/><ArrowBigUp/><ArrowBigUp/></div><p>Acesse o menu</p></div>
 
+        <div className='grid grid-cols-2 h-72 m-3 gap-3'>
+            {ATALHOS.map(({ id, texto, Icone, cor }) =>
+                <button type='button' key={id} className={`grid grid-rows-2 border border-blue-100 place-items-center ${cor}`} onClick={() => setPagina(id)}>
+                    <div className='flex justify-center'><Icone stroke='white' width='35' height='35'/></div>
+                    <p className='text-white'>{texto}</p>
+                </button>
+            )}
+        </div>
+        <div className='mt-5'>
+            <p>Fale com a gente</p>
+            <div className='flex justify-evenly m-5'>
+                {redes.map(rede =>
+                    <a key={rede.nome} href={rede.href} target='_blank' rel='noopener noreferrer' aria-label={rede.nome}>
+                        <Image height={50} src={rede.icone} alt={rede.nome}/>
+                    </a>
+                )}
+            </div>
+        </div>
+    </div>
 }
 
 export default PaginaInicial

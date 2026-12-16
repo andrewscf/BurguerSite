@@ -35,7 +35,6 @@ function AdicionarPorcao(props){
       let listvar = [...listaAdicionados]
       listvar.splice(i, 1)
       setListaAdicionados(listvar)
-      console.log(ind, i , listaAdicionados.splice(i, 1))
       setAddPreço(addPreço - listaDeAdicionais[ind-1])
     }else{
       setListaAdicionados([...listaAdicionados, ind])
@@ -76,7 +75,6 @@ function AdicionarPorcao(props){
          <div>
            <Image src={props.imagens.Porcao[Number(props.menuId)-1]}/>
          </div>
-         <div className='absolute left-80 bottom-2 p-1 bg-white rounded-full text-center'>Ver imagem real</div>
        </div>
        <div className='aplicar-css4 h-28 mt-3'>
          <div>
@@ -130,8 +128,8 @@ function AdicionarPorcao(props){
        
        <div className='h-30'>
          <h2 className='mt-7'>Observações</h2>
-         <div class="m-2">
-               <textarea id="about" name="about" rows="3" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"></textarea>
+         <div className="m-2">
+               <textarea id="about" name="about" rows="3" className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"></textarea>
              </div>
          </div>
        <footer className='border h-28 sticky bottom-0 grid grid-cols-2 bg-white'>

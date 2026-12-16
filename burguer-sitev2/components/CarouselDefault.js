@@ -1,28 +1,24 @@
 import { Carousel } from "@material-tailwind/react";
-
-import { useSelector } from "react-redux/es/hooks/useSelector";
-
+import { useSelector } from "react-redux";
 
 export function CarouselDefault(props) {
-
-    if(!props.carregado){
-        return <div></div>
-    } else{
     const dadosAPI2 = useSelector(state => state.storeB.items)
-    let imagens= dadosAPI2[0].imagens.map((item) => 
-        Object.assign({}, item, {selected:false})
-        )
+    const banners = dadosAPI2[0]?.imagens ?? []
+
+    if (!props.carregado || banners.length === 0) {
+        return null
+    }
+
     return (
-      <Carousel className="rounded-xl" autoplay={true}  loop={true}>
-        {imagens.map( item =>
+      <Carousel className="rounded-xl" autoplay={true} loop={true}>
+        {banners.map((item, indice) =>
         <img
-          key={Math.random()}
+          key={indice}
           src={item.link}
-          alt="image 1"
+          alt={`Promoção ${indice + 1}`}
           className="h-full w-full object-cover"
         />
         )}
-        
       </Carousel>
-    );}
-  }
+    );
+}

@@ -15,10 +15,11 @@ function Agendar(props){
                     type="text"
                     name="first-name"
                     id="first-name"
-                    autoComplete="first-name"
+                    autoComplete="name"
                     className="block flex-1 border-0 bg-transparent py-1.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
-                    placeholder="nome"
+                    placeholder="Seu nome"
                     ref={props.agendarNome}
+                    required
                   />
                 </div>
               </div>
@@ -34,10 +35,9 @@ function Agendar(props){
                     type="time"
                     name="tempo"
                     id="tempo"
-                    autoComplete="username"
                     className="block flex-1 border-0 bg-transparent py-1.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
-                    placeholder="nome"
                     ref={props.agendarHora}
+                    required
                   />
                 </div>
               </div>
