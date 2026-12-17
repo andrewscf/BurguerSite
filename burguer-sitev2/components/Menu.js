@@ -14,6 +14,7 @@ import { storeControlActions } from '../store/storeControl-slice'
 import { ChevronLeft } from 'lucide-react'
 import { Lilita_One } from 'next/font/google'
 import { CarouselDefault } from './CarouselDefault'
+import Cabecalho from './Cabecalho'
 
 const black = Lilita_One({
   subsets: ['latin'],
@@ -35,10 +36,11 @@ function Menu(props){
       dispatch(storeControlActions.alterValorMenu(id))
     }
 
-    return <div className=' bg-amber-50'>
+    return <div className=' bg-creme'>
+      {(valorMenu === '') && <Cabecalho/>}
       {(valorMenu === '') && <CarouselDefault carregado={props.carregado}/>}
 
-      {(valorMenu === '') ? <h2 className='mt-2 ml-5 text-2xl text-left font-serif'><strong>Menu</strong></h2>: <header className='z-10 bg-white sticky top-0 h-10'>
+      {(valorMenu === '') ? <h2 className={`${black.className} mt-6 mb-1 ml-5 text-2xl text-left`}>Categorias</h2>: <header className='z-10 bg-white sticky top-0 h-10'>
             <button type='button' aria-label='Voltar ao início' className='absolute text-amareloP' onClick={() => escolher('')}><ChevronLeft height={40}/></button>
             <div className='text-amareloP text-center text-xl grid place-items-center h-10'><p className={black.className}>Menu</p></div>
         </header>}

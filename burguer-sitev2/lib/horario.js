@@ -31,11 +31,11 @@ export function statusLoja(data = new Date(), horarios = HORARIOS) {
   const hoje = horarios[dia]
 
   if (hoje && minutos >= paraMinutos(hoje.abre) && minutos < paraMinutos(hoje.fecha)) {
-    return { aberto: true, texto: `Aberto agora, até ${hoje.fecha}` }
+    return { aberto: true, texto: `Aberto agora, até ${hoje.fecha}`, curto: `Aberto até ${hoje.fecha}` }
   }
 
   if (hoje && minutos < paraMinutos(hoje.abre)) {
-    return { aberto: false, texto: `Fechado agora. Abrimos hoje às ${hoje.abre}` }
+    return { aberto: false, texto: `Fechado agora. Abrimos hoje às ${hoje.abre}`, curto: `Fechado · abre ${hoje.abre}` }
   }
 
   for (let i = 1; i <= 7; i++) {
@@ -43,9 +43,9 @@ export function statusLoja(data = new Date(), horarios = HORARIOS) {
     const horario = horarios[proximoDia]
     if (horario) {
       const quando = i === 1 ? 'amanhã' : DIAS_SEMANA[proximoDia].toLowerCase()
-      return { aberto: false, texto: `Fechado agora. Abrimos ${quando} às ${horario.abre}` }
+      return { aberto: false, texto: `Fechado agora. Abrimos ${quando} às ${horario.abre}`, curto: `Fechado · abre ${quando} ${horario.abre}` }
     }
   }
 
-  return { aberto: false, texto: 'Fechado no momento' }
+  return { aberto: false, texto: 'Fechado no momento', curto: 'Fechado' }
 }

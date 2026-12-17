@@ -5,26 +5,17 @@ import Image from 'next/image'
 import DisplayBebidas from './DisplayBebidas'
 import { useState } from 'react'
 import { useSelector } from 'react-redux'
-import AdicionarBurguer from './AdicionarBurguer'
-import AdicionarDog from './AdicionarDog'
-import AdicionarPorcao from './AdicionarPorcao'
+import { CATEGORIAS } from './categorias'
 import Modal from './Modal'
-import { Cherry_Bomb_One } from 'next/font/google'
+import { Lilita_One } from 'next/font/google'
 import PaginaInicial from './PaginaInicial'
 import { TimerResetIcon } from 'lucide-react'
 import { formatarPreco } from '../lib/pedido'
 
-const cherry = Cherry_Bomb_One({
+const cherry = Lilita_One({
   subsets: ['latin'],
   weight: ['400']
 })
-
-// Cada categoria do cardápio: de onde vêm os dados, as imagens e a tela de personalização.
-const CATEGORIAS = {
-  burguer: { titulo: 'Burguers', dados: 'burguer', imagens: 'Burguer', minutos: 20, Adicionar: AdicionarBurguer },
-  dog: { titulo: 'Hot Dogs', dados: 'dogs', imagens: 'Dogs', minutos: 10, Adicionar: AdicionarDog },
-  porcao: { titulo: 'Porções', dados: 'porcao', imagens: 'Porcao', minutos: 20, Adicionar: AdicionarPorcao },
-}
 
 function DisplayMenu(){
     const [itemAberto, setItemAberto] = useState(null)
@@ -75,7 +66,7 @@ function DisplayMenu(){
                 <div className='relative w-[44%] shrink-0'>
                   {imagens[categoria.imagens][Number(item.id)-1] &&
                     <Image className='object-contain p-2 pb-10' fill sizes='(max-width: 672px) 44vw, 290px' src={imagens[categoria.imagens][Number(item.id)-1]} alt={item.nome}/>}
-                  <div className='absolute bottom-3 left-4 font-bold text-red-600 text-xl drop-shadow'><p className={cherry.className}>{formatarPreco(item.preço)}</p></div>
+                  <div className='absolute bottom-3 left-4 font-bold text-preco text-xl drop-shadow'><p className={cherry.className}>{formatarPreco(item.preço)}</p></div>
                 </div>
                 <div className='flex flex-1 min-w-0 flex-col justify-between gap-2 text-end p-3'>
                   <h3 className='font-bold drop-shadow break-words'>{item.nome}</h3>

@@ -10,7 +10,8 @@ export function CarouselDefault(props) {
     }
 
     return (
-      <Carousel className="rounded-xl aspect-[16/9] w-full" autoplay={true} loop={true}>
+      <div className="px-5 pt-4">
+      <Carousel className="rounded-2xl aspect-[16/9] w-full" autoplay={true} loop={true}>
         {banners.map((item, indice) =>
         <img
           key={indice}
@@ -20,5 +21,6 @@ export function CarouselDefault(props) {
         />
         )}
       </Carousel>
+      </div>
     );
 }

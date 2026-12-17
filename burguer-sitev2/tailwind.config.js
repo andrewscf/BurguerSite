@@ -15,7 +15,11 @@ module.exports = withMT({
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
       colors:{
-        amareloP: '#f2bc57'
+        amareloP: '#f2bc57',
+        tinta: '#17120D',
+        creme: '#FFF8E7',
+        preco: '#B02A15',
+        borda: '#E6D6B0'
       }
     },
   },

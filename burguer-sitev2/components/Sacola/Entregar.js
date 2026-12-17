@@ -98,7 +98,7 @@ function Entregar(props){
                 </div>
 
             </div>
-            <div className='text-start p-5 pl-7 bg-amber-50 shadow-inner'>
+            <div className='text-start p-5 pl-7 bg-creme shadow-inner'>
                 <p><strong>Escolha como pagar</strong></p>
             </div>
             <div className="text-start bg-white pt-2">

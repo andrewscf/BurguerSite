@@ -16,7 +16,9 @@ Abra http://localhost:3000.
 
 Tudo fica em `lib/config.js`:
 
-- `NEGOCIO`: nome, WhatsApp (formato `55` + DDD + número) e redes sociais.
+- `NEGOCIO`: nome, subtítulo, frase de destaque da home, WhatsApp (formato `55` + DDD + número) e redes sociais.
+- `DESTAQUES`: os produtos da seção "Mais pedidos" da home (categoria + id do produto no banco).
+- `PROMOCOES` e `VEGETARIANOS`: enquanto vazias, os atalhos correspondentes ficam escondidos na home.
 - `HORARIOS`: horário de cada dia. A home mostra "Aberto agora" ou "Fechado" automaticamente.
 - `BAIRROS`: taxa de entrega por bairro. A tela de taxas e o formulário da sacola usam esta lista.
 - `FORMAS_PAGAMENTO`: opções de pagamento na entrega.

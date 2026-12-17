@@ -79,20 +79,26 @@ function Footer(){
       )
     }
 
+    const item = 'flex flex-col items-center justify-center gap-0.5 min-w-[64px] min-h-[44px] text-xs font-semibold text-tinta'
+
     return <footer className='sticky bottom-0'>
-      <div className='flex justify-evenly items-center p-4 bg-white'>
-        <button type='button' aria-label='Voltar ao início' onClick={() => dispatch(storeControlActions.alterValorMenu(''))}><Home stroke='#3B3F43'/></button>
-        <button type='button' aria-label={`Abrir sacola, ${numero} ${numero === 1 ? 'item' : 'itens'}`} className='relative flex items-center gap-2' onClick={() => setTela('sacola')}>
-          <span className='relative'>
-            <ShoppingBag stroke='rgb(220 38 38)'/>
-            <span className='absolute text-xs bottom-5 left-5 font-bold text-red-600 rounded-full  p-0.5'>
-              {numero}
-            </span>
-          </span>
-          {numero > 0 && <span className='text-sm font-bold text-red-600'>{formatarPreco(total)}</span>}
+      <nav aria-label='Navegação principal' className='flex justify-evenly items-center py-2 bg-white border-t border-borda'>
+        <button type='button' className={item} onClick={() => dispatch(storeControlActions.alterValorMenu(''))}>
+          <Home stroke='#17120D'/>
+          Início
         </button>
-        <a href={linkWhatsApp()} target='_blank' rel='noopener noreferrer' aria-label='Falar com a loja pelo WhatsApp'><MessageCircle stroke='#3B3F43'/></a>
-      </div>
+        <button type='button' aria-label={`Abrir sacola, ${numero} ${numero === 1 ? 'item' : 'itens'}`} className={item} onClick={() => setTela('sacola')}>
+          <span className='relative'>
+            <ShoppingBag stroke='#17120D'/>
+            {numero > 0 && <span aria-hidden='true' className='absolute -top-2 -right-3 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-preco text-white text-[11px] font-bold'>{numero}</span>}
+          </span>
+          {numero > 0 ? formatarPreco(total) : 'Sacola'}
+        </button>
+        <a href={linkWhatsApp()} target='_blank' rel='noopener noreferrer' className={item}>
+          <MessageCircle stroke='#17120D'/>
+          WhatsApp
+        </a>
+      </nav>
   </footer>
 }
 

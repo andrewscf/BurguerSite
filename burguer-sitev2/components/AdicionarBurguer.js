@@ -12,12 +12,12 @@ import { useState } from 'react';
 import BotaoAdicionais from './BotaoAdicionais';
 import { useDispatch } from 'react-redux';
 import { storeSacolaActions } from '../store/storeSacola-slice';
-import { Cherry_Bomb_One } from 'next/font/google'
+import { Lilita_One } from 'next/font/google'
 import coraçao from '../assets/coraçao.jpg'
 import bacon from '../assets/bacon.jpg'
 
 
-const cherry = Cherry_Bomb_One({
+const cherry = Lilita_One({
   subsets: ['latin'],
   weight: ['400']
 })

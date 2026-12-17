@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ['latin'] })
 export const metadata = {
   title: `${NEGOCIO.nome} | Cardápio e pedidos online`,
   description: `Peça hambúrgueres, hot dogs e porções da ${NEGOCIO.nome} para entrega ou retirada.`,
-  themeColor: '#f2bc57',
+  themeColor: '#17120D',
   openGraph: {
     title: `${NEGOCIO.nome} | Cardápio e pedidos online`,
     description: 'Faça seu pedido pelo celular em poucos toques.',

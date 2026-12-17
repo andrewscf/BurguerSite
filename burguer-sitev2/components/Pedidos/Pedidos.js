@@ -56,7 +56,7 @@ function Pedidos(){
             <h1 className='text-2xl'>Pedidos</h1>
             <label htmlFor='senha' className='text-sm'>Senha do painel</label>
             <input id='senha' type='password' autoComplete='current-password' className='border rounded p-2' value={senha} onChange={(e) => setSenha(e.target.value)} required/>
-            {erro && <p role='alert' className='text-red-600 text-sm'>{erro}</p>}
+            {erro && <p role='alert' className='text-preco text-sm'>{erro}</p>}
             <button type='submit' disabled={carregando} className='bg-amber-400 rounded p-2 disabled:opacity-50'>{carregando ? 'Entrando...' : 'Entrar'}</button>
         </form>
     }
@@ -66,7 +66,7 @@ function Pedidos(){
             <h1 className='text-2xl'>Pedidos ({pedidos.length})</h1>
             <button type='button' className='text-sm underline' onClick={() => carregar(sessionStorage.getItem(CHAVE_SENHA))}>Atualizar</button>
         </div>
-        {erro && <p role='alert' className='text-red-600 text-sm mb-3'>{erro}</p>}
+        {erro && <p role='alert' className='text-preco text-sm mb-3'>{erro}</p>}
         {pedidos.length === 0 && <p className='text-gray-500'>Nenhum pedido ainda.</p>}
         {pedidos.map((item, indice) =>
             <article key={item.id ?? indice} className='border rounded-lg p-4 mb-4 bg-white'>

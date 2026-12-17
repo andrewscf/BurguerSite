@@ -2,7 +2,10 @@
 // Edite aqui e o site inteiro (home, sacola, WhatsApp, horários) acompanha.
 
 export const NEGOCIO = {
-  nome: 'Sua Hamburgueria', // TODO: troque pelo nome real da loja
+  nome: "Batatão's",
+  subtitulo: 'Burguer & Hot Dog',
+  chamada: 'Burguer e hot dog feitos na hora',
+  subchamada: 'Monte do seu jeito, retire na loja ou receba em casa.',
   // Formato internacional, só dígitos: 55 (Brasil) + DDD + número.
   whatsapp: '5551992935657',
   instagram: '', // ex.: 'https://instagram.com/suahamburgueria'
@@ -46,3 +49,17 @@ export function taxaDoBairro(nome) {
   const bairro = BAIRROS.find((b) => b.nome === nome)
   return bairro ? bairro.taxa : 0
 }
+
+// Produtos em destaque na home ("Mais pedidos").
+// categoria: 'burguer' | 'dog' | 'porcao'. id: o id do produto no banco de dados.
+export const DESTAQUES = [
+  { categoria: 'burguer', id: 1 }, // Clássico
+  { categoria: 'burguer', id: 2 }, // Duplo
+  { categoria: 'porcao', id: 5 }, // Porção especial G
+]
+
+// Preencha para exibir os atalhos "Promoções do dia" e "Opções vegetarianas" na home.
+// Enquanto estiverem vazias, os atalhos ficam escondidos (evita telas "em breve").
+// Exemplo: { titulo: 'Combo Clássico + refri', descricao: 'R$ 29,90 de terça a quinta' }
+export const PROMOCOES = []
+export const VEGETARIANOS = []

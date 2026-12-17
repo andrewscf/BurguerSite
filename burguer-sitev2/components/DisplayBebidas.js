@@ -24,10 +24,10 @@ import skol from '../assets/skol.png'
 import pepsi2l from '../assets/pepsi2lC.png'
 import { useDispatch } from 'react-redux';
 import { storeSacolaActions } from '../store/storeSacola-slice';
-import { Cherry_Bomb_One } from 'next/font/google'
+import { Lilita_One } from 'next/font/google'
 
 
-const cherry = Cherry_Bomb_One({
+const cherry = Lilita_One({
   subsets: ['latin'],
   weight: ['400']
 })
@@ -61,7 +61,7 @@ function DisplayBebidas(props){
     }
 
     return(
-            <div className='bg-amber-50 m-2'>
+            <div className='bg-creme m-2'>
                 <h2 className='ml-3 mb-5 text-2xl text-left font-serif'><strong>Bebidas</strong></h2>
                 <div className="grid grid-cols-2 gap-3">
                     {bebidas.map((item, index) =>
@@ -72,7 +72,7 @@ function DisplayBebidas(props){
                                 </div>
                                 <p className='px-2 mt-1 min-h-[2.5rem] flex items-center justify-center text-sm leading-tight break-words'>{item.nome}</p>
                                 <div className="mt-auto flex items-center justify-between">
-                                    <div className="ml-3 text-red-600"><p className={cherry.className}>{formatarPreco(item.preço)}</p></div>
+                                    <div className="ml-3 text-preco"><p className={cherry.className}>{formatarPreco(item.preço)}</p></div>
                                     <button
                                       type='button'
                                       onClick={() => adicionar(index)}
