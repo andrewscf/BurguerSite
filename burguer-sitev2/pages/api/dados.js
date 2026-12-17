@@ -1,29 +1,32 @@
 import { sql } from '@vercel/postgres';
- 
+
+// Id vindo do banco pode ser número ou texto; ordena de forma estável (itens sem id numérico mantêm a ordem).
+const porId = (a, b) => (Number(a.id) - Number(b.id)) || 0
+
 export default async function handler(request, response) {
   try {
-    const result1 =
-      await sql`SELECT * FROM burguer`;
-    const burguer = result1.rows
+    // As cinco consultas rodam ao mesmo tempo (antes eram uma após a outra).
+    const [burguer, dogs, bebidas, porcao, imagens] = await Promise.all([
+      sql`SELECT * FROM burguer`,
+      sql`SELECT * FROM dogs`,
+      sql`SELECT * FROM bebidas`,
+      sql`SELECT * FROM porçao`,
+      sql`SELECT * FROM Imagens`,
+    ])
 
-    const result2 =
-      await sql`SELECT * FROM dogs`;
-    const dogs = result2.rows
+    // O cardápio muda pouco: a Vercel guarda a resposta por 1 minuto e, depois disso,
+    // ainda entrega a versão anterior por até 5 minutos enquanto busca a nova.
+    response.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300')
 
-    const result3 =
-      await sql`SELECT * FROM bebidas`;
-    const bebidas = result3.rows
-
-    const result4 =
-      await sql`SELECT * FROM porçao`;
-    const porcao = result4.rows
-
-    const result5 =
-      await sql`SELECT * FROM Imagens`;
-    const imagens = result5.rows
-    
-    return response.status(200).json({ burguer: burguer, dogs:dogs, bebidas: bebidas, porcao: porcao, imagens: imagens});
+    return response.status(200).json({
+      burguer: [...burguer.rows].sort(porId),
+      dogs: [...dogs.rows].sort(porId),
+      bebidas: bebidas.rows,
+      porcao: [...porcao.rows].sort(porId),
+      imagens: imagens.rows,
+    });
   } catch (error) {
-    return response.status(500).json({ error });
+    console.error('Erro ao ler o cardápio:', error)
+    return response.status(500).json({ error: 'Não foi possível carregar o cardápio.' });
   }
 }

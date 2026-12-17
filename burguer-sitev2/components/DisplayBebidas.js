@@ -77,8 +77,8 @@ function DisplayBebidas(props){
                                       type='button'
                                       onClick={() => adicionar(index)}
                                       aria-label={`Adicionar ${item.nome} à sacola`}
-                                      className={`grid place-items-center w-11 h-11 rounded-tl-2xl ${adicionado === index ? 'bg-green-500' : 'bg-amareloP'}`}>
-                                        {adicionado === index ? <Check stroke='white'/> : <Plus stroke='white'/>}
+                                      className={`grid place-items-center w-11 h-11 rounded-tl-2xl ${adicionado === index ? 'bg-green-700' : 'bg-amareloP'}`}>
+                                        {adicionado === index ? <Check stroke='white'/> : <Plus stroke='#17120D'/>}
                                     </button>
                                 </div>
                             </div>

@@ -41,8 +41,8 @@ function Menu(props){
       {(valorMenu === '') && <CarouselDefault carregado={props.carregado}/>}
 
       {(valorMenu === '') ? <h2 className={`${black.className} mt-6 mb-1 ml-5 text-2xl text-left`}>Categorias</h2>: <header className='z-10 bg-white sticky top-0 h-10'>
-            <button type='button' aria-label='Voltar ao início' className='absolute text-amareloP' onClick={() => escolher('')}><ChevronLeft height={40}/></button>
-            <div className='text-amareloP text-center text-xl grid place-items-center h-10'><p className={black.className}>Menu</p></div>
+            <button type='button' aria-label='Voltar ao início' className='absolute text-tinta' onClick={() => escolher('')}><ChevronLeft height={40}/></button>
+            <div className='text-tinta text-center text-xl grid place-items-center h-10'><p className={black.className}>Menu</p></div>
         </header>}
     <div className='flex overflow-x-scroll pb-10 hide-scroll-bar gap-5'>
       <div className=' flex flex-nowrap '>
@@ -57,7 +57,7 @@ function Menu(props){
               className={ativa ? 'flex-col m-3 h-22 w-28 bg-amareloP rounded-xl shadow ' : 'flex-col m-3 h-22 w-28 bg-white rounded-xl shadow '}
             >
               <Image className='relative rounded-xl ml-1.5' priority={indice === 0} width={100} src={ativa ? categoria.iconeAtivo : categoria.icone} alt=''/>
-              <p className={ativa ? 'whitespace-nowrap text-white drop-shadow' : 'whitespace-nowrap text-amareloP drop-shadow'}><strong>{categoria.nome}</strong></p>
+              <p className={'whitespace-nowrap text-tinta'}><strong>{categoria.nome}</strong></p>
             </button>
           )
         })}

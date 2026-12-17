@@ -13,7 +13,7 @@ function BotaoAdicionais(props){
     }else{
         return(
         <button type='button' id={props.index} className="grid place-items-center w-10 h-10 bg-amareloP rounded-tl-2xl rounded-br-2xl" onClick={props.onClickAddHandler}>
-                <Plus stroke='white'/>
+                <Plus stroke='#17120D'/>
         </button>
         )}
 

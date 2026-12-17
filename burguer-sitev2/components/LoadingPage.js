@@ -34,7 +34,7 @@ function LoadingPage(){
         <Footer/>
     </Fragment>}else{
         return<div className='min-h-[100dvh] bg-white grid place-content-center p-8'>
-            <Image className='w-64 max-w-full h-auto' priority src={logo} alt='Logo'/>
+            <Image className='w-64 max-w-full h-auto' priority sizes='256px' src={logo} alt='Logo'/>
         </div>
     }
 
