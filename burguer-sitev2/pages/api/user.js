@@ -1,5 +1,6 @@
-import { kv } from '@vercel/kv'
+import { sql } from '@vercel/postgres'
 import { timingSafeEqual } from 'crypto'
+import { garantirTabela } from '../../lib/pedidosDb'
 
 // O painel de pedidos mostra nome e endereço de clientes, então exige senha.
 // Defina ADMIN_PASSWORD nas variáveis de ambiente da Vercel.
@@ -14,22 +15,7 @@ function senhaValida(recebida) {
 // Data ISO válida (ex.: 2026-12-17T14:00:00.000Z) ou null.
 function lerData(valor) {
   if (typeof valor !== 'string' || Number.isNaN(Date.parse(valor))) return null
-  return valor
-}
-
-async function lerPedidos() {
-  const dados = await kv.hgetall('pedidos')
-  const lista = Array.isArray(dados?.pedido) ? dados.pedido : []
-  return lista
-    .map((item) => {
-      if (typeof item !== 'string') return item
-      try {
-        return JSON.parse(item)
-      } catch {
-        return null
-      }
-    })
-    .filter(Boolean)
+  return new Date(valor).toISOString()
 }
 
 export default async function handler(req, res) {
@@ -47,26 +33,29 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
 
   try {
-    const pedidos = await lerPedidos()
-
-    // GET /api/user                    -> todos os pedidos (painel /pedidos do site)
-    // GET /api/user?desde=<data ISO>   -> só os pedidos criados depois dessa data (app de impressão)
+    // GET /api/user                    -> todos os pedidos, do mais antigo ao mais novo (painel /pedidos)
+    // GET /api/user?desde=<data ISO>   -> só os criados depois dessa data (app de impressão)
     if (req.method === 'GET') {
-      if (req.query.desde === undefined) return res.status(200).json({ pedido: pedidos })
-
-      const desde = lerData(req.query.desde)
-      if (!desde) return res.status(400).json({ error: 'Parâmetro "desde" inválido.' })
-      const novos = pedidos.filter((p) => typeof p.criadoEm === 'string' && p.criadoEm > desde)
-      return res.status(200).json({ pedido: novos })
+      let desde = null
+      if (req.query.desde !== undefined) {
+        desde = lerData(req.query.desde)
+        if (!desde) return res.status(400).json({ error: 'Parâmetro "desde" inválido.' })
+      }
+      await garantirTabela()
+      const { rows } = desde
+        ? await sql`SELECT dados FROM pedidos WHERE criado_em > ${desde}::timestamptz ORDER BY criado_em ASC`
+        : await sql`SELECT dados FROM pedidos ORDER BY criado_em ASC`
+      return res.status(200).json({ pedido: rows.map((r) => r.dados) })
     }
 
-    // DELETE /api/user?ate=<data ISO>  -> apaga os pedidos criados até essa data (inclusive),
-    // e também os antigos que não têm data. Pedidos mais novos continuam guardados.
+    // DELETE /api/user?ate=<data ISO>  -> apaga os pedidos criados até essa data (inclusive).
+    // Pedidos mais novos continuam guardados.
     const ate = lerData(req.query.ate)
     if (!ate) return res.status(400).json({ error: 'Informe "ate" com uma data válida.' })
-    const restantes = pedidos.filter((p) => typeof p.criadoEm === 'string' && p.criadoEm > ate)
-    await kv.hset('pedidos', { pedido: restantes.map((p) => JSON.stringify(p)) })
-    return res.status(200).json({ removidos: pedidos.length - restantes.length, restantes: restantes.length })
+    await garantirTabela()
+    const resultado = await sql`DELETE FROM pedidos WHERE criado_em <= ${ate}::timestamptz`
+    const { rows } = await sql`SELECT count(*)::int AS total FROM pedidos`
+    return res.status(200).json({ removidos: resultado.rowCount, restantes: rows[0].total })
   } catch (error) {
     console.error('Erro nos pedidos:', error)
     return res.status(500).json({ error: 'Não foi possível processar os pedidos.' })

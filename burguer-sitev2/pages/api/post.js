@@ -1,5 +1,6 @@
-import { kv } from '@vercel/kv'
+import { sql } from '@vercel/postgres'
 import { randomUUID } from 'crypto'
+import { garantirTabela } from '../../lib/pedidosDb'
 
 const TIPOS = ['retirar', 'entregar', 'agendar']
 const MAX_PEDIDOS_GUARDADOS = 500
@@ -90,11 +91,12 @@ export default async function handler(req, res) {
 
   try {
     const registro = { ...pedido, id: randomUUID(), criadoEm: new Date().toISOString() }
-    const dados = await kv.hgetall('pedidos')
-    const atuais = Array.isArray(dados?.pedido) ? dados.pedido : []
-    // Mantém o formato antigo (lista de textos JSON) para o painel continuar lendo.
-    const novos = [...atuais, JSON.stringify(registro)].slice(-MAX_PEDIDOS_GUARDADOS)
-    await kv.hset('pedidos', { pedido: novos })
+    await garantirTabela()
+    await sql`INSERT INTO pedidos (id, criado_em, dados)
+              VALUES (${registro.id}, ${registro.criadoEm}::timestamptz, ${JSON.stringify(registro)}::jsonb)`
+    // Mantém só os últimos pedidos guardados.
+    await sql`DELETE FROM pedidos WHERE id IN (
+                SELECT id FROM pedidos ORDER BY criado_em DESC OFFSET ${MAX_PEDIDOS_GUARDADOS})`
 
     return res.status(201).json({ message: 'Pedido registrado.', id: registro.id })
   } catch (error) {
