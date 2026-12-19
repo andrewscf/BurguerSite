@@ -84,7 +84,9 @@ final class Printer {
     }
 
     private static String mensagem(Exception e) {
-        if (e instanceof SecurityException) return "Sem permiss\u00e3o de Bluetooth. Permita o acesso a dispositivos pr\u00f3ximos.";
+        if (e instanceof SecurityException) {
+            return "O Android recusou o acesso ao Bluetooth. Em Configura\u00e7\u00f5es do Android > Apps > Pedidos Batat\u00e3o > Permiss\u00f5es, permita \"Dispositivos pr\u00f3ximos\". Detalhe: " + e.getMessage();
+        }
         String m = e.getMessage();
         return m == null || m.isEmpty() ? "Falha ao imprimir." : m;
     }
@@ -102,7 +104,12 @@ final class Printer {
         } catch (IllegalArgumentException e) {
             throw new IOException("Impressora inv\u00e1lida. Escolha de novo nas configura\u00e7\u00f5es.");
         }
-        a.cancelDiscovery();
+        try {
+            // cancelDiscovery exige a permissão BLUETOOTH_SCAN no Android 12+; não é essencial, então ignora a falha
+            a.cancelDiscovery();
+        } catch (SecurityException ignorado) {
+            // segue sem cancelar
+        }
 
         BluetoothSocket socket = conectar(dev);
         try {
