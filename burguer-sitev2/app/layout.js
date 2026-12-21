@@ -22,6 +22,8 @@ export const metadata = {
   title: `${NEGOCIO.nome} | Cardápio e pedidos online`,
   description: `Peça hambúrgueres, hot dogs e porções da ${NEGOCIO.nome} para entrega ou retirada.`,
   themeColor: '#17120D',
+  // O visual foi pensado só para o modo claro: pede ao navegador para não escurecer o site.
+  other: { 'color-scheme': 'only light' },
   openGraph: {
     title: `${NEGOCIO.nome} | Cardápio e pedidos online`,
     description: 'Faça seu pedido pelo celular em poucos toques.',

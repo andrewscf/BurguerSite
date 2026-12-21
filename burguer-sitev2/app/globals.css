@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+/* O site foi desenhado só para o modo claro; impede o escurecimento automático do navegador. */
+html {
+  color-scheme: only light;
+}
 
 /* Esconde a barra de rolagem das listas horizontais (categorias e adicionais). */
 .hide-scroll-bar {
