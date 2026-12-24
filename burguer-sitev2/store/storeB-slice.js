@@ -18,13 +18,15 @@ import porcaoM from '../assets/porçaoM.png'
 import porcaoG from '../assets/porçaoG.png'
 import especialM from '../assets/especialM.png'
 import especialG from '../assets/especialG.png'
+import shrek from '../assets/shrek.png'
+
 
 const storeBSlice = createSlice({
     name: 'storeB',
     initialState:{
         items: [],
         imagens: {
-            Burguer: [classico, duplo, triplo, kids, lamb, frango, calabresa, coraçao, duchefe],
+            Burguer: [classico, duplo, triplo, kids, lamb, frango, calabresa, coraçao, duchefe, shrek],
             Dogs : [hotsimples, hotduplo, hotcalabresa, hotmisto],
             Porcao: [porcaoP, porcaoM, porcaoG, especialM, especialG]
             }
