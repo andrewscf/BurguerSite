@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.Locale;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,6 +29,19 @@ final class Report {
         s.qtd += qtd;
         s.valor += valor;
     }
+
+    /** Padroniza o texto da forma de pagamento (Dinheiro, Pix, Cartao ou o que vier). */
+    static String forma(String metodo) {
+        String t = Fmt.ascii(metodo == null ? "" : metodo).trim();
+        String baixo = t.toLowerCase(Locale.ROOT);
+        if (baixo.isEmpty()) return SEM_FORMA;
+        if (baixo.startsWith("din")) return "Dinheiro";
+        if (baixo.startsWith("pix")) return "Pix";
+        if (baixo.startsWith("cart") || baixo.contains("credito") || baixo.contains("debito")) return "Cartao";
+        return t.substring(0, 1).toUpperCase(Locale.ROOT) + t.substring(1);
+    }
+
+    private static final String SEM_FORMA = "Sem forma";
 
     static Doc build(List<Order> pedidos, String loja, Date emitido) {
         Doc d = new Doc();
@@ -55,9 +69,7 @@ final class Report {
             total += p.total;
             if (!p.impresso) naoImpressos++;
             soma(porTipo, p.tipoRotulo(), 1, p.total);
-            if ("entregar".equals(p.tipo)) {
-                soma(porPagamento, p.metodo.isEmpty() ? "Nao informado" : p.metodo, 1, p.total);
-            }
+            soma(porPagamento, forma(p.metodo), 1, p.total);
             for (Order.Item it : p.itens) soma(vendidos, it.nome, it.qtd, it.preco);
         }
         if (ini != null) {
@@ -82,16 +94,44 @@ final class Report {
         }
         d.sep();
 
-        d.centerBold("PAGAMENTO (ENTREGAS)");
-        if (porPagamento.isEmpty()) {
-            d.text("Nenhuma entrega.");
-        } else {
-            for (Soma s : porPagamento.values()) {
-                d.text(Fmt.lr(s.nome + " (" + s.qtd + ")", Fmt.money(s.valor), Doc.W));
-            }
+        d.centerBold("CONFERENCIA DE CAIXA");
+        // Dinheiro, Pix e Cartao aparecem sempre (mesmo zerados); outras formas e "Sem forma" so se existirem.
+        List<String> ordem = new ArrayList<>();
+        ordem.add("Dinheiro");
+        ordem.add("Pix");
+        ordem.add("Cartao");
+        for (String nome : porPagamento.keySet()) {
+            if (!ordem.contains(nome) && !SEM_FORMA.equals(nome)) ordem.add(nome);
         }
-        for (String s : Fmt.wrap("Retirada e agendado nao informam a forma de pagamento.", Doc.W, "", "")) d.text(s);
+        if (porPagamento.containsKey(SEM_FORMA)) ordem.add(SEM_FORMA);
+        for (String nome : ordem) {
+            Soma s = porPagamento.get(nome);
+            int qtd = s == null ? 0 : s.qtd;
+            double valor = s == null ? 0 : s.valor;
+            d.text(Fmt.lr(nome + " (" + qtd + ")", Fmt.money(valor), Doc.W));
+        }
+        d.add(Fmt.lr("TOTAL (" + pedidos.size() + ")", Fmt.money(total), Doc.W), Doc.ESQ, true, false, false);
+        if (porPagamento.containsKey(SEM_FORMA)) {
+            for (String s : Fmt.wrap("Sem forma: pedidos feitos antes do site pedir o pagamento.", Doc.W, "", "")) d.text(s);
+        }
+        d.text("Valores incluem taxa de entrega.");
         d.sep();
+
+        // Pedido a pedido de Pix e Cartao, para conferir com o extrato e a maquininha.
+        for (String metodo : new String[]{"Pix", "Cartao"}) {
+            List<Order> deste = new ArrayList<>();
+            for (Order p : pedidos) if (metodo.equals(forma(p.metodo))) deste.add(p);
+            if (deste.isEmpty()) continue;
+            Collections.sort(deste, new Comparator<Order>() {
+                @Override public int compare(Order a, Order b) { return a.num - b.num; }
+            });
+            d.centerBold(metodo.toUpperCase(Locale.ROOT) + " - PEDIDO A PEDIDO");
+            for (Order p : deste) {
+                String quem = p.nome.isEmpty() ? "" : " " + Fmt.ascii(p.nome);
+                d.text(Fmt.lr("#" + p.num + quem, Fmt.money(p.total), Doc.W));
+            }
+            d.sep();
+        }
 
         d.centerBold("ITENS VENDIDOS");
         List<Soma> lista = new ArrayList<>(vendidos.values());

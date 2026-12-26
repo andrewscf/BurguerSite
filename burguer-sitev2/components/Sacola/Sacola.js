@@ -23,6 +23,8 @@ function Sacola(props){
 
     const retirarNome = useRef()
     const retirarObc = useRef()
+    const retirarMetodo = useRef()
+    const retirarTroco = useRef()
     const entregarNome = useRef()
     const entregarObc = useRef()
     const entregarEndereço = useRef()
@@ -33,6 +35,8 @@ function Sacola(props){
     const agendarNome = useRef()
     const agendarObc = useRef()
     const agendarHora = useRef()
+    const agendarMetodo = useRef()
+    const agendarTroco = useRef()
 
     // A taxa só vale para entrega. Trocar o modo zera a escolha de bairro.
     function escolherModo(modo){
@@ -49,7 +53,7 @@ function Sacola(props){
         const valor = (ref) => ref.current?.value?.trim() ?? ''
 
         if (receber === 'retirar'){
-            return { nome: valor(retirarNome), observaçao: valor(retirarObc) }
+            return { nome: valor(retirarNome), observaçao: valor(retirarObc), metodo: valor(retirarMetodo), troco: valor(retirarTroco) }
         }
         if (receber === 'entregar'){
             return {
@@ -62,7 +66,7 @@ function Sacola(props){
                 troco: valor(entregarTroco)
             }
         }
-        return { nome: valor(agendarNome), observaçao: valor(agendarObc), hora: valor(agendarHora) }
+        return { nome: valor(agendarNome), observaçao: valor(agendarObc), hora: valor(agendarHora), metodo: valor(agendarMetodo), troco: valor(agendarTroco) }
     }
 
     async function onEnviarHandler(event) {
@@ -104,7 +108,7 @@ function Sacola(props){
 
     return (
     <Fragment>
-        <main className="text-center bg-amber-50 min-h-[100dvh]"><form onSubmit={onEnviarHandler}>
+        <main className="text-center bg-creme min-h-[100dvh]"><form onSubmit={onEnviarHandler}>
 
                 <p className='text-start p-5 pl-7 shadow text-stone-800'><strong>Seu pedido</strong></p>
                 <section className=" bg-white shadow">
@@ -141,6 +145,8 @@ function Sacola(props){
                     <DisplaySacola
                         retirarNome={retirarNome}
                         retirarObc={retirarObc}
+                        retirarMetodo={retirarMetodo}
+                        retirarTroco={retirarTroco}
                         entregarNome={entregarNome}
                         entregarObc={entregarObc}
                         entregarEndereço={entregarEndereço}
@@ -151,6 +157,8 @@ function Sacola(props){
                         agendarNome={agendarNome}
                         agendarObc={agendarObc}
                         agendarHora={agendarHora}
+                        agendarMetodo={agendarMetodo}
+                        agendarTroco={agendarTroco}
                         receber={receber}
                         setReceber={escolherModo}
                         taxaEntrega={taxaEntrega}
@@ -158,7 +166,7 @@ function Sacola(props){
                         />
                 </section>
                 <footer className='sticky bottom-0 bg-white p-5 grid place-content-center border-t'>
-                    {erro && <p role='alert' className='text-red-600 text-sm pb-3'>{erro}</p>}
+                    {erro && <p role='alert' className='text-preco text-sm pb-3'>{erro}</p>}
                     <div className={black.className}>
                         <button type='submit' disabled={enviando || sacola.length === 0} className='bg-amareloP text-gray-900 p-3 px-12 rounded shadow-lg disabled:opacity-50'>{enviando ? 'Enviando...' : `Enviar pedido · ${formatarPreco(total)}`}</button>
                     </div>

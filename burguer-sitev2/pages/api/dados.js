@@ -21,7 +21,7 @@ export default async function handler(request, response) {
     return response.status(200).json({
       burguer: [...burguer.rows].sort(porId),
       dogs: [...dogs.rows].sort(porId),
-      bebidas: bebidas.rows,
+      bebidas: [...bebidas.rows].sort(porId),
       porcao: [...porcao.rows].sort(porId),
       imagens: imagens.rows,
     });

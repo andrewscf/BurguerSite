@@ -78,9 +78,9 @@ function Pedidos(){
                 {item.tipo === 'agendar' && <p>Horário: {item.modo?.hora}</p>}
                 {item.tipo === 'entregar' && <div>
                     <p>{item.modo?.endereço}, {item.modo?.numero} - {item.modo?.bairro}</p>
-                    <p>Pagamento: {item.modo?.metodo}{item.modo?.troco ? ` (troco para R$ ${item.modo.troco})` : ''}</p>
                     {item.taxaEntrega > 0 && <p>Taxa de entrega: {formatarPreco(item.taxaEntrega)}</p>}
                 </div>}
+                {item.modo?.metodo && <p>Pagamento: {item.modo.metodo}{item.modo?.troco ? ` (troco para R$ ${item.modo.troco})` : ''}</p>}
                 {item.modo?.observaçao && <p>Obs.: {item.modo.observaçao}</p>}
                 <ul className='mt-2 border-t pt-2'>
                     {item.pedido?.map((item2, i) =>

@@ -1,4 +1,6 @@
 
+import FormaPagamento from './FormaPagamento'
+
 function Retirar(props){
 
     return(
@@ -24,6 +26,9 @@ function Retirar(props){
                   />
                 </div>
               </div>
+            </div>
+            <div className="col-span-full">
+              <FormaPagamento prefixo="retirar" refMetodo={props.retirarMetodo} refTroco={props.retirarTroco}/>
             </div>
             <div className="col-span-full p-5">
               <label htmlFor="retirarObc" className="block text-sm font-medium leading-6 text-gray-900">

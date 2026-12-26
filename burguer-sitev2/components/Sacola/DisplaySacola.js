@@ -34,7 +34,9 @@ function DisplaySacola(props){
             {props.receber === 'retirar' &&
                 <Retirar
                     retirarNome={props.retirarNome}
-                    retirarObc={props.retirarObc}/>}
+                    retirarObc={props.retirarObc}
+                    retirarMetodo={props.retirarMetodo}
+                    retirarTroco={props.retirarTroco}/>}
 
             {props.receber === 'entregar' &&
                 <Entregar
@@ -52,7 +54,9 @@ function DisplaySacola(props){
                 <Agendar
                     agendarNome={props.agendarNome}
                     agendarObc={props.agendarObc}
-                    agendarHora={props.agendarHora}/>}
+                    agendarHora={props.agendarHora}
+                    agendarMetodo={props.agendarMetodo}
+                    agendarTroco={props.agendarTroco}/>}
         </Fragment>
     )
 }

@@ -20,7 +20,7 @@ import fantalaranja2l from '../assets/fantalaranja2l.png'
 import sprite2l from '../assets/sprite2l.png'
 import original from '../assets/original.png'
 import polarlata from '../assets/polarlata.png'
-import budweiser from '../assets/polarlata.png'
+import budweiser from '../assets/budweiser.png'
 import spritelata from '../assets/spritelata.png'
 import sprite600 from '../assets/sprite600.png'
 import delvallelaranjalata from '../assets/delvallelaranjalata.png'
@@ -46,7 +46,7 @@ function DisplayBebidas(props){
     const dispatch = useDispatch()
     const [adicionado, setAdicionado] = useState(null)
 
-    const imagensBebidas = [cocalata, cocazerolata, guaranalata, pepsilata, fantalaranjalata, guaranazerolata, coca600, fantalaranja600, fantauva600, aguasg, aguacg, coca2l, guarana2l, pepsi2l, fantalaranja2l, sprite2l, original, polarlata, budweiser, spritelata, sprite600, delvalleuvalata, delvallelaranjalata, guarana200, pepsi200, redbull, chopp, polarlata]
+    const imagensBebidas = [cocalata, cocazerolata, guaranalata, pepsilata, fantalaranjalata, guaranazerolata, coca600, fantalaranja600, fantauva600, aguasg, aguacg, coca2l, guarana2l, pepsi2l, fantalaranja2l, sprite2l, original, polarlata, budweiser, spritelata, sprite600, delvalleuvalata, delvallelaranjalata, guarana200, pepsi200, redbull, chopp]
 
     // As fotos seguem a ordem das linhas da tabela "bebidas" no banco.
     const bebidas = props.dadosAPI.map((item, indice) => ({ ...item, imagem: imagensBebidas[indice] }))

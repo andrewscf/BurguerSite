@@ -7,7 +7,7 @@ const ROTULO = "block text-sm font-medium leading-6 text-gray-900"
 const CAMPO = "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
 
 function Entregar(props){
-  const [metodo, setMetodo] = useState(FORMAS_PAGAMENTO[0])
+  const [metodo, setMetodo] = useState('')
 
   function onChangeTaxaHandler(event){
     props.setTaxaEntrega(taxaDoBairro(event.target.value))
@@ -115,7 +115,9 @@ function Entregar(props){
                           className={CAMPO + " sm:max-w-xs"}
                           ref={props.entregarMetodo}
                           value={metodo}
+                          required
                         >
+                          <option value="" disabled>Selecione</option>
                           {FORMAS_PAGAMENTO.map(forma => <option key={forma}>{forma}</option>)}
                         </select>
                       </div>

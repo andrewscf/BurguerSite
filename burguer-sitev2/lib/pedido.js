@@ -28,6 +28,8 @@ export function montarMensagemWhatsApp(pedido) {
 
   if (tipo === 'entregar') {
     linhas.push(`Endereço: ${modo.endereço}, ${modo.numero} - ${modo.bairro}`)
+  }
+  if (modo.metodo) {
     let pagamento = `Pagamento: ${modo.metodo}`
     if (modo.metodo === 'Dinheiro' && modo.troco) pagamento += ` (troco para R$ ${modo.troco})`
     linhas.push(pagamento)

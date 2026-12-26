@@ -27,14 +27,14 @@ final class Receipt {
         for (String s : Fmt.wrap("Cliente: " + p.nome, Doc.W, "", "  ")) d.text(s);
         if ("entregar".equals(p.tipo)) {
             for (String s : Fmt.wrap("End.: " + p.enderecoCompleto(), Doc.W, "", "  ")) d.bold(s);
-            if (!p.metodo.isEmpty()) {
-                d.text("Pagamento: " + p.metodo);
-                if (!p.troco.isEmpty()) {
-                    double trocoPara = Fmt.parseNum(p.troco);
-                    d.text("Troco para: " + Fmt.money(trocoPara));
-                    if (trocoPara > p.total) {
-                        d.bold("LEVAR DE TROCO: " + Fmt.money(trocoPara - p.total));
-                    }
+        }
+        if (!p.metodo.isEmpty()) {
+            d.bold("Pagamento: " + p.metodo);
+            if (!p.troco.isEmpty()) {
+                double trocoPara = Fmt.parseNum(p.troco);
+                d.text("Troco para: " + Fmt.money(trocoPara));
+                if (trocoPara > p.total) {
+                    d.bold("LEVAR DE TROCO: " + Fmt.money(trocoPara - p.total));
                 }
             }
         }

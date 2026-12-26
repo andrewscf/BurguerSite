@@ -1,3 +1,5 @@
+import FormaPagamento from './FormaPagamento'
+
 function Agendar(props){
 
     return(
@@ -43,6 +45,9 @@ function Agendar(props){
               </div>
             </div>
             
+            <div className="col-span-full">
+              <FormaPagamento prefixo="agendar" refMetodo={props.agendarMetodo} refTroco={props.agendarTroco}/>
+            </div>
             <div className="col-span-full p-5">
               <label htmlFor="about" className="block text-sm font-medium leading-6 text-gray-900">
                 Observação
