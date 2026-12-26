@@ -11,17 +11,24 @@ import guaranazerolata from '../assets/guaranazerolata.png'
 import coca600 from '../assets/coca600.png'
 import fantalaranja600 from '../assets/fantalaranja600.png'
 import fantauva600 from '../assets/fantauva600.png'
-import guarana600 from '../assets/guarana600.png'
-import pepsi1l from '../assets/pepsi1l.png'
+import aguasg from '../assets/aguasg.png'
+import aguacg from '../assets/aguacg.png'
 import coca2l from '../assets/coca2l.png'
 import guarana2l from '../assets/guarana2l.png'
+import pepsi2l from '../assets/pepsi2lC.png'
 import fantalaranja2l from '../assets/fantalaranja2l.png'
 import sprite2l from '../assets/sprite2l.png'
 import original from '../assets/original.png'
-import brahma from '../assets/brahma.png'
-import budweiser from '../assets/budweiser.png'
-import skol from '../assets/skol.png'
-import pepsi2l from '../assets/pepsi2lC.png'
+import polarlata from '../assets/polarlata.png'
+import budweiser from '../assets/polarlata.png'
+import spritelata from '../assets/spritelata.png'
+import sprite600 from '../assets/sprite600.png'
+import delvallelaranjalata from '../assets/delvallelaranjalata.png'
+import delvalleuvalata from '../assets/delvalleuvalata.png'
+import guarana200 from '../assets/guarana200.png'
+import pepsi200 from '../assets/pepsi200.png'
+import redbull from '../assets/redbull.png'
+import chopp from '../assets/CHopp.png'
 import { useDispatch } from 'react-redux';
 import { storeSacolaActions } from '../store/storeSacola-slice';
 import { Lilita_One } from 'next/font/google'
@@ -39,7 +46,7 @@ function DisplayBebidas(props){
     const dispatch = useDispatch()
     const [adicionado, setAdicionado] = useState(null)
 
-    const imagensBebidas = [cocalata, cocazerolata, guaranalata, pepsilata, fantalaranjalata, guaranazerolata, coca600, fantalaranja600, fantauva600, guarana600, pepsi1l, coca2l, guarana2l, pepsi2l, fantalaranja2l, sprite2l, original, brahma, budweiser, skol]
+    const imagensBebidas = [cocalata, cocazerolata, guaranalata, pepsilata, fantalaranjalata, guaranazerolata, coca600, fantalaranja600, fantauva600, aguasg, aguacg, coca2l, guarana2l, pepsi2l, fantalaranja2l, sprite2l, original, polarlata, budweiser, spritelata, sprite600, delvalleuvalata, delvallelaranjalata, guarana200, pepsi200, redbull, chopp, polarlata]
 
     // As fotos seguem a ordem das linhas da tabela "bebidas" no banco.
     const bebidas = props.dadosAPI.map((item, indice) => ({ ...item, imagem: imagensBebidas[indice] }))
