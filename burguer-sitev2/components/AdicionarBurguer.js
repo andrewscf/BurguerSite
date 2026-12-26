@@ -15,7 +15,8 @@ import { storeSacolaActions } from '../store/storeSacola-slice';
 import { Lilita_One } from 'next/font/google'
 import coraçao from '../assets/coraçao.jpg'
 import bacon from '../assets/bacon.jpg'
-
+import aneldecebola from '../assets/aneldecebola.jpg'
+import cebola from '../assets/cebola.jpg'
 
 const cherry = Lilita_One({
   subsets: ['latin'],
@@ -27,7 +28,7 @@ const cherry = Lilita_One({
 
 function AdicionarBurguer(props){
   const [addPreço, setAddPreço] = useState(0)
-  const listaDeAdicionais = [7,6,6,2,0,5,7,6]
+  const listaDeAdicionais = [8,8,8,3,0,5,15,8]
   const listaDeNomes = ['Carne', 'Frango', 'Calabresa', 'Creme cheddar', 'Molho', 'Batatas', 'Coração', 'Bacon']
   const [listaAdicionados, setListaAdicionados] = useState([])
   const [numero, setNumero] = useState(1)
@@ -106,7 +107,7 @@ function AdicionarBurguer(props){
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
-                               <p className="ml-3 flex items-center text-sm "><strong>R$7,00</strong></p>
+                               <p className="ml-3 flex items-center text-sm "><strong>R$8,00</strong></p>
                                <div className="grid items-end justify-items-end">
                                <BotaoAdicionais onClickAddHandler={onClickAddHandler} lista= {listaAdicionados} index={'1'}/>
                                </div>
@@ -122,7 +123,7 @@ function AdicionarBurguer(props){
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
-                               <p className="ml-3 flex items-center text-sm "><strong>R$6,00</strong></p>
+                               <p className="ml-3 flex items-center text-sm "><strong>R$8,00</strong></p>
                                <div className="grid items-end justify-items-end">
                                    <BotaoAdicionais onClickAddHandler={onClickAddHandler} lista= {listaAdicionados} index={'2'}/>
                                </div>
@@ -138,7 +139,7 @@ function AdicionarBurguer(props){
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
-                               <p className="ml-3 flex items-center text-sm "><strong>R$6,00</strong></p>
+                               <p className="ml-3 flex items-center text-sm "><strong>R$8,00</strong></p>
                                <div className="grid items-end justify-items-end">
                                <BotaoAdicionais onClickAddHandler={onClickAddHandler} lista= {listaAdicionados} index={'3'}/>
                                </div>
@@ -154,7 +155,7 @@ function AdicionarBurguer(props){
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
-                               <p className="ml-3 flex items-center text-sm "><strong>R$2,00</strong></p>
+                               <p className="ml-3 flex items-center text-sm "><strong>R$3,00</strong></p>
                                <div className="grid items-end justify-items-end">
                                <BotaoAdicionais onClickAddHandler={onClickAddHandler} lista= {listaAdicionados} index={'4'}/>
                                </div>
@@ -202,7 +203,7 @@ function AdicionarBurguer(props){
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
-                               <p className="ml-3 flex items-center text-sm "><strong>R$7,00</strong></p>
+                               <p className="ml-3 flex items-center text-sm "><strong>R$15,00</strong></p>
                                <div className="grid items-end justify-items-end">
                                <BotaoAdicionais onClickAddHandler={onClickAddHandler} lista= {listaAdicionados} index={'7'}/>
                                </div>
@@ -218,7 +219,7 @@ function AdicionarBurguer(props){
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
-                               <p className="ml-3 flex items-center text-sm "><strong>R$6,00</strong></p>
+                               <p className="ml-3 flex items-center text-sm "><strong>R$8,00</strong></p>
                                <div className="grid items-end justify-items-end">
                                <BotaoAdicionais onClickAddHandler={onClickAddHandler} lista= {listaAdicionados} index={'8'}/>
                                </div>
@@ -227,6 +228,39 @@ function AdicionarBurguer(props){
                        </div>
           
                    </div>
+                   <div className="flex justify-center w-s bg-white">
+                   <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
+                           <div className='flex justify-center rounded-t-2xl'><div>
+                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={cebola}/>
+                           </div></div>
+          
+                           <div className="grid grid-cols-2 rounded-b-2xl shadow">
+                               <p className="ml-3 flex items-center text-sm "><strong>R$4,00</strong></p>
+                               <div className="grid items-end justify-items-end">
+                               <BotaoAdicionais onClickAddHandler={onClickAddHandler} lista= {listaAdicionados} index={'9'}/>
+                               </div>
+                           </div>
+                           <div className='flex justify-center '>Cebola Agridoce</div>
+                       </div>
+          
+                   </div>
+                   <div className="flex justify-center w-s bg-white">
+                   <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
+                           <div className='flex justify-center rounded-t-2xl'><div>
+                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={aneldecebola}/>
+                           </div></div>
+          
+                           <div className="grid grid-cols-2 rounded-b-2xl shadow">
+                               <p className="ml-3 flex items-center text-sm "><strong>R$1,50</strong></p>
+                               <div className="grid items-end justify-items-end">
+                               <BotaoAdicionais onClickAddHandler={onClickAddHandler} lista= {listaAdicionados} index={'10'}/>
+                               </div>
+                           </div>
+                           <div className='flex justify-center '>Anel de Cebola</div>
+                       </div>
+          
+                   </div>
+
           
           
           
