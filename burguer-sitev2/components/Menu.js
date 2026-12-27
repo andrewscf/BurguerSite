@@ -8,6 +8,8 @@ import invHotIcon from '../assets/InvHotIcon.jpg'
 import invBebidasIcon from '../assets/InvBebidasIcon.jpg'
 import invBurguerIcon from '../assets/InvBurguerIcon.jpg'
 import invFriesIcon from '../assets/InvFriesIcon.jpg'
+import xIcon from '../assets/XIcon.jpg'
+import invXIcon from '../assets/InvXIcon.jpg'
 import Image from 'next/image'
 import { useDispatch, useSelector } from 'react-redux'
 import { storeControlActions } from '../store/storeControl-slice'
@@ -23,6 +25,7 @@ const black = Lilita_One({
 
 const CATEGORIAS = [
   { id: 'burguer', nome: 'Burguers', icone: burguerIcon, iconeAtivo: invBurguerIcon },
+  { id: 'xis', nome: 'X', icone: xIcon, iconeAtivo: invXIcon },
   { id: 'dog', nome: 'Hot Dogs', icone: hotIcon, iconeAtivo: invHotIcon },
   { id: 'porcao', nome: 'Porções', icone: friesIcon, iconeAtivo: invFriesIcon },
   { id: 'bebidas', nome: 'Bebidas', icone: bebidasIcon, iconeAtivo: invBebidasIcon },

@@ -28,8 +28,8 @@ const cherry = Lilita_One({
 
 function AdicionarBurguer(props){
   const [addPreço, setAddPreço] = useState(0)
-  const listaDeAdicionais = [8,8,8,3,0,5,15,8]
-  const listaDeNomes = ['Carne', 'Frango', 'Calabresa', 'Creme cheddar', 'Molho', 'Batatas', 'Coração', 'Bacon']
+  const listaDeAdicionais = [8,8,8,3,0,5,15,8,4,1.5]
+  const listaDeNomes = ['Carne', 'Frango', 'Calabresa', 'Creme cheddar', 'Molho', 'Batatas', 'Coração', 'Bacon', 'Cebola agridoce', 'Anel de cebola']
   const [listaAdicionados, setListaAdicionados] = useState([])
   const [numero, setNumero] = useState(1)
   const dispatch = useDispatch()
@@ -51,13 +51,10 @@ function AdicionarBurguer(props){
   
   function onSubmitHandler(event){
     event.preventDefault()
-    let listaDeRemovidos = []
-    for (let i = listaDeAdicionais.length; i < (props.dadosAPI2[0].burguer[Number(props.menuId)-1].ingred.length + listaDeAdicionais.length); i++) {
-      if (event.target[i].checked){
-        listaDeRemovidos.push(event.target[i].labels[0].lastChild.nodeValue)
-        
-      }
-    }
+    // Lê pelo atributo data-ingrediente, sem depender da posição dos campos no formulário.
+    const listaDeRemovidos = Array.from(event.target.querySelectorAll('input[data-ingrediente]'))
+      .filter((caixa) => caixa.checked)
+      .map((caixa) => caixa.dataset.ingrediente)
 
     dispatch(storeSacolaActions.addSacola({
       id: Math.random(),
@@ -275,7 +272,7 @@ function AdicionarBurguer(props){
              <div className='grid grid-cols-2 m-2'>
               {props.dadosAPI2[0].burguer[Number(props.menuId)-1].ingred.map((item, index) =>
                <div key={index} className="flex items-center mb-4">
-                 <input id={'checkbox' + index} type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"/>
+                 <input id={'checkbox' + index} data-ingrediente={item} type="checkbox" value="" className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"/>
                  <label htmlFor={'checkbox' + index} className="ml-2 text-sm font-medium text-gray-900 dark:text-black">Remover {item}</label>
                </div>)}
           

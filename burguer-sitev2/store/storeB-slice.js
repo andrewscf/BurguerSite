@@ -19,6 +19,15 @@ import porcaoG from '../assets/porçaoG.png'
 import especialM from '../assets/especialM.png'
 import especialG from '../assets/especialG.png'
 import shrek from '../assets/shrek.png'
+import xsalada from '../assets/xsalada.png'
+import xfrango from '../assets/xfrango.png'
+import xcalabresa from '../assets/xcalabresa.png'
+import xcoracao from '../assets/xcoracao.png'
+import xbacon from '../assets/xbacon.png'
+import xtudo from '../assets/xtudo.png'
+import xcarnedepanela from '../assets/xcarnedepanela.png'
+import xfilemignon from '../assets/xfilemignon.png'
+import xpicanha from '../assets/xpicanha.png'
 
 
 const storeBSlice = createSlice({
@@ -28,7 +37,9 @@ const storeBSlice = createSlice({
         imagens: {
             Burguer: [classico, duplo, triplo, kids, lamb, frango, calabresa, coraçao, duchefe, shrek],
             Dogs : [hotsimples, hotduplo, hotcalabresa, hotmisto],
-            Porcao: [porcaoP, porcaoM, porcaoG, especialM, especialG]
+            Porcao: [porcaoP, porcaoM, porcaoG, especialM, especialG],
+            // Mesma ordem dos ids da tabela X: Salada, Frango, Calabresa, Coração, Bacon, Tudo, Carne de Panela, Filé Mignon, Picanha.
+            Xis: [xsalada, xfrango, xcalabresa, xcoracao, xbacon, xtudo, xcarnedepanela, xfilemignon, xpicanha]
             }
     },
 

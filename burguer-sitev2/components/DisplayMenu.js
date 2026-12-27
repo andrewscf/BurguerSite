@@ -53,7 +53,7 @@ function DisplayMenu(){
       <div className='m-2 flex flex-col gap-3'>
         <h2 className='ml-3 text-2xl text-left font-serif'><strong>{categoria.titulo}</strong></h2>
         <ul>
-          {dadosAPI2[0][categoria.dados].map(item => (
+          {(dadosAPI2[0][categoria.dados] ?? []).map(item => (
             <li key={item.id}>
               <div
                 role='button'
