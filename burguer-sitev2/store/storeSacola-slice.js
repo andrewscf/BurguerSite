@@ -36,6 +36,19 @@ const storeSacolaSlice = createSlice({
             state.numeroItens = state.numeroItens - item.multiplicador
             state.sacola = state.sacola.filter((i) => i.id !== action.payload)
         },
+        // Muda a quantidade de um item já na sacola (delta = +1 ou -1), recalculando o preço pelo valor unitário.
+        alterarQuantidade(state, action){
+            const { id, delta } = action.payload
+            const item = state.sacola.find((i) => i.id === id)
+            if (!item) return
+            const atual = item.multiplicador || 1
+            const nova = atual + delta
+            if (nova < 1 || nova > 99) return
+            const unitario = item.preço / atual
+            item.multiplicador = nova
+            item.preço = Math.round(unitario * nova * 100) / 100
+            state.numeroItens = state.numeroItens + delta
+        },
         addItem(state, action){
             state.numeroItens = state.numeroItens + action.payload
         },

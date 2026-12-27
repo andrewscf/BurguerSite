@@ -51,7 +51,7 @@ function DisplayMenu(){
 
     return (
       <div className='m-2 flex flex-col gap-3'>
-        <h2 className='ml-3 text-2xl text-left font-serif'><strong>{categoria.titulo}</strong></h2>
+        <h2 className={`${cherry.className} ml-3 text-3xl text-left text-tinta`}>{categoria.titulo}</h2>
         <ul>
           {(dadosAPI2[0][categoria.dados] ?? []).map(item => (
             <li key={item.id}>
@@ -68,10 +68,10 @@ function DisplayMenu(){
                     <Image className='object-contain p-2 pb-10' fill sizes='(max-width: 672px) 44vw, 290px' src={imagens[categoria.imagens][Number(item.id)-1]} alt={item.nome}/>}
                   <div className='absolute bottom-3 left-4 font-bold text-preco text-xl drop-shadow'><p className={cherry.className}>{formatarPreco(item.preço)}</p></div>
                 </div>
-                <div className='flex flex-1 min-w-0 flex-col justify-between gap-2 text-end p-3'>
-                  <h3 className='font-bold drop-shadow break-words'>{item.nome}</h3>
-                  <p className='text-xs break-words'>{item.descri}</p>
-                  <div className='flex items-center justify-end gap-1 text-green-500 text-sm'><TimerResetIcon className='w-5 h-5'/> <p>{categoria.minutos} min</p></div>
+                <div className='flex flex-1 min-w-0 flex-col justify-between gap-2 text-left p-3 pl-1'>
+                  <h3 className='font-bold text-tinta break-words'>{item.nome}</h3>
+                  <p className='text-xs leading-relaxed text-stone-600 break-words'>{item.descri}</p>
+                  <div className='flex items-center gap-1 text-green-600 text-sm'><TimerResetIcon className='w-5 h-5'/> <p>{categoria.minutos} min</p></div>
                 </div>
               </div>
             </li>

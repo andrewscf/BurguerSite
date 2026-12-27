@@ -45,7 +45,7 @@ function Menu(props){
 
       {(valorMenu === '') ? <h2 className={`${black.className} mt-6 mb-1 ml-5 text-2xl text-left`}>Categorias</h2>: <header className='z-10 bg-white sticky top-0 h-10'>
             <button type='button' aria-label='Voltar ao início' className='absolute text-tinta' onClick={() => escolher('')}><ChevronLeft height={40}/></button>
-            <div className='text-tinta text-center text-xl grid place-items-center h-10'><p className={black.className}>Menu</p></div>
+            <div className='text-tinta text-center grid place-items-center h-10'><p className='text-base font-bold tracking-wide'>Cardápio</p></div>
         </header>}
     <div className='flex overflow-x-scroll pb-10 hide-scroll-bar gap-5'>
       <div className=' flex flex-nowrap '>

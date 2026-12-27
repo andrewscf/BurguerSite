@@ -12,6 +12,7 @@ import whatsappIcon from '../assets/whatsapp.png'
 import { storeSacolaActions } from '../store/storeSacola-slice'
 import { storeControlActions } from '../store/storeControl-slice'
 import { formatarPreco, linkWhatsApp, montarMensagemWhatsApp } from '../lib/pedido'
+import useMontado from '../lib/useMontado'
 
 const black = Lilita_One({
   subsets: ['latin'],
@@ -23,8 +24,12 @@ function Footer(){
     const [tela, setTela] = useState('')
     const [ultimoPedido, setUltimoPedido] = useState(null)
 
-    const numero = useSelector(state => state.storeSacola.numeroItens)
-    const total = useSelector(state => state.storeSacola.sacola.reduce((soma, item) => soma + item.preço, 0))
+    // A sacola salva no aparelho só aparece depois da montagem, para não divergir do HTML do servidor.
+    const montado = useMontado()
+    const numeroSalvo = useSelector(state => state.storeSacola.numeroItens)
+    const totalSalvo = useSelector(state => state.storeSacola.sacola.reduce((soma, item) => soma + item.preço, 0))
+    const numero = montado ? numeroSalvo : 0
+    const total = montado ? totalSalvo : 0
 
     // Chamado pela sacola depois de tentar registrar o pedido.
     function onPedidoEnviado(pedido, salvo){

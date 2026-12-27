@@ -5,6 +5,7 @@ import { storeControlActions } from '../store/storeControl-slice'
 import { NEGOCIO, BAIRROS } from '../lib/config'
 import { statusLoja } from '../lib/horario'
 import { formatarPreco, linkWhatsApp } from '../lib/pedido'
+import useMontado from '../lib/useMontado'
 
 const titulo = Lilita_One({
   subsets: ['latin'],
@@ -14,7 +15,9 @@ const titulo = Lilita_One({
 // Topo da home: marca, situação da loja (aberto/fechado) e a chamada principal.
 function Cabecalho(){
     const dispatch = useDispatch()
-    const status = statusLoja()
+    // O horário depende do relógio do momento: só é calculado no navegador.
+    const montado = useMontado()
+    const status = montado ? statusLoja() : null
     const menorTaxa = Math.min(...BAIRROS.map((bairro) => bairro.taxa))
 
     return <div className='bg-tinta text-creme text-left'>
@@ -23,9 +26,11 @@ function Cabecalho(){
                 <p className={`${titulo.className} text-[26px] leading-none text-amareloP`}>{NEGOCIO.nome}</p>
                 <p className='text-xs uppercase tracking-wider'>{NEGOCIO.subtitulo}</p>
             </div>
-            <p role='status' className='flex items-center gap-2 whitespace-nowrap text-xs font-semibold border border-stone-600 rounded-2xl px-3 py-1.5'>
-                <span aria-hidden='true' className={`w-2 h-2 rounded-full ${status.aberto ? 'bg-green-400' : 'bg-red-400'}`}></span>
-                {status.curto}
+            <p role='status' className='flex items-center gap-2 whitespace-nowrap text-xs font-semibold border border-stone-600 rounded-2xl px-3 py-1.5 min-h-[30px]'>
+                {status && <>
+                    <span aria-hidden='true' className={`w-2 h-2 rounded-full ${status.aberto ? 'bg-green-400' : 'bg-red-400'}`}></span>
+                    {status.curto}
+                </>}
             </p>
         </header>
 

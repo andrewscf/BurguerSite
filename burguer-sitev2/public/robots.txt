@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /pedidos
+Disallow: /api/
+
+Sitemap: https://burguer-site.vercel.app/sitemap.xml

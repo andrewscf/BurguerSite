@@ -45,7 +45,7 @@ const storeBSlice = createSlice({
 
     reducers:{
         loadStore(state, action){
-            state.items.push(action.payload)
+            state.items = [action.payload]
         }
        
     }

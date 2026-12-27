@@ -7,6 +7,7 @@ import frango from '../assets/frango.jpg'
 import hamburguer from '../assets/hamburguer.jpg'
 import batata from '../assets/batata.png'
 import Image from 'next/image'
+import { formatarPreco } from '../lib/pedido'
 import BotaoAdicionar from './BotaoAdicionar';
 import { useState } from 'react';
 import BotaoAdicionais from './BotaoAdicionais';
@@ -91,7 +92,7 @@ function AdicionarBurguer(props){
                <h2 className=' text-xl mt-2 mb-2'><strong>{props.dadosAPI2[0].burguer[Number(props.menuId)-1].nome}</strong></h2>
                <p className=' text-sm'>{props.dadosAPI2[0].burguer[Number(props.menuId)-1].descri}</p>
              </div>
-             <div className='flex justify-end mr-3 mt-2 text-xl'><strong>R${props.dadosAPI2[0].burguer[Number(props.menuId)-1].preço}</strong></div>
+             <div className='flex justify-end mr-3 mt-2 text-xl'><strong>{formatarPreco(props.dadosAPI2[0].burguer[Number(props.menuId)-1].preço)}</strong></div>
              </div>
            <div className='h-50'>
              <h2 className='mt-4 mb-2'>Adicionais</h2>
@@ -100,7 +101,7 @@ function AdicionarBurguer(props){
                <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={hamburguer}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' sizes='96px' alt='' src={hamburguer}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -116,7 +117,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={frango}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' sizes='96px' alt='' src={frango}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -132,7 +133,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={calabresa}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' sizes='96px' alt='' src={calabresa}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -148,7 +149,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={cheddar}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' sizes='96px' alt='' src={cheddar}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -164,7 +165,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={molho}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' sizes='96px' alt='' src={molho}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -180,7 +181,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={batata}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' sizes='96px' alt='' src={batata}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -196,7 +197,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={coraçao}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' sizes='96px' alt='' src={coraçao}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -212,7 +213,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={bacon}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' sizes='96px' alt='' src={bacon}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -228,7 +229,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={cebola}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' sizes='96px' alt='' src={cebola}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -244,7 +245,7 @@ function AdicionarBurguer(props){
                    <div className="flex justify-center w-s bg-white">
                    <div className="aplicar-css5 w-28 h-40  rounded-t-2xl">
                            <div className='flex justify-center rounded-t-2xl'><div>
-                             <Image className='h-[4.5rem] w-24 object-contain' alt='' src={aneldecebola}/>
+                             <Image className='h-[4.5rem] w-24 object-contain' sizes='96px' alt='' src={aneldecebola}/>
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
@@ -287,7 +288,7 @@ function AdicionarBurguer(props){
            <footer className='border h-28 sticky bottom-0 grid grid-cols-2 bg-white'>
              <BotaoAdicionar pegarNumero={pegarNumero}/>
              <div className='grid place-items-center'>
-               <button type='submit' className=' bg-amareloP rounded-2xl p-1 text-center shadow text-gray-900'><p className={cherry.className}>Adicionar ao carrinho <br></br> R${Number.parseFloat(numero*(Number(props.dadosAPI2[0].burguer[Number(props.menuId)-1].preço) + addPreço)).toFixed(2)}</p></button>
+               <button type='submit' className=' bg-amareloP rounded-2xl p-1 text-center shadow text-gray-900'><p className={cherry.className}>Adicionar ao carrinho <br></br> {formatarPreco(numero*(Number(props.dadosAPI2[0].burguer[Number(props.menuId)-1].preço) + addPreço))}</p></button>
                </div>
              </footer>
                 </div>
