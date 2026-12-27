@@ -25,7 +25,7 @@ const black = Lilita_One({
 
 const CATEGORIAS = [
   { id: 'burguer', nome: 'Burguers', icone: burguerIcon, iconeAtivo: invBurguerIcon },
-  { id: 'xis', nome: 'X', icone: xIcon, iconeAtivo: invXIcon },
+  { id: 'xis', nome: 'Xis', icone: xIcon, iconeAtivo: invXIcon },
   { id: 'dog', nome: 'Hot Dogs', icone: hotIcon, iconeAtivo: invHotIcon },
   { id: 'porcao', nome: 'Porções', icone: friesIcon, iconeAtivo: invFriesIcon },
   { id: 'bebidas', nome: 'Bebidas', icone: bebidasIcon, iconeAtivo: invBebidasIcon },

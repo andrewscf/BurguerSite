@@ -18,11 +18,19 @@ function comoLista(valor) {
     .filter(Boolean)
 }
 
+// "Salada" vira "Xis Salada" (a coluna guarda só o recheio).
+function nomeXis(nome) {
+  const texto = String(nome ?? '').trim()
+  return /^(xis|x)\b/i.test(texto) ? texto : `Xis ${texto}`
+}
+
 // Deixa as linhas dos X no mesmo formato dos burguers (descri e ingred), seja qual for o nome da coluna.
 function normalizarXis(linha) {
   return {
     ...linha,
-    descri: linha.descri ?? linha.descricao ?? linha['descrição'] ?? '',
+    nome: nomeXis(linha.nome),
+    // A coluna da descrição pode se chamar descri, desci (sem o "r"), descricao ou descrição.
+    descri: [linha.descri, linha.desci, linha.descricao, linha['descrição']].find((t) => typeof t === 'string' && t.trim()) ?? '',
     ingred: comoLista(linha.ingred ?? linha.ingredientes),
   }
 }

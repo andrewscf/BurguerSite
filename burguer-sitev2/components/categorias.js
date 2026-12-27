@@ -8,6 +8,6 @@ import AdicionarX from './AdicionarX'
 export const CATEGORIAS = {
   burguer: { titulo: 'Burguers', dados: 'burguer', imagens: 'Burguer', minutos: 20, Adicionar: AdicionarBurguer },
   dog: { titulo: 'Hot Dogs', dados: 'dogs', imagens: 'Dogs', minutos: 10, Adicionar: AdicionarDog },
-  xis: { titulo: 'X', dados: 'xis', imagens: 'Xis', minutos: 20, Adicionar: AdicionarX },
+  xis: { titulo: 'Xis', dados: 'xis', imagens: 'Xis', minutos: 20, Adicionar: AdicionarX },
   porcao: { titulo: 'Porções', dados: 'porcao', imagens: 'Porcao', minutos: 20, Adicionar: AdicionarPorcao },
 }
