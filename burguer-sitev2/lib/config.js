@@ -40,7 +40,7 @@ export const BAIRROS = [
   { nome: 'Charrua', taxa: 10 },
   { nome: 'São José', taxa: 8 },
   { nome: 'Roberto Cardoso', taxa: 8 },
-  { nome: 'Regilney', taxa: 8 },
+  { nome: 'Regilney', taxa: 10 },
   { nome: 'R1', taxa: 10 },
   { nome: 'Santo Antônio', taxa: 14 },
   { nome: 'Jsl (Cemitério)', taxa: 10 },

@@ -25,7 +25,7 @@ const cherry = Lilita_One({
 
 function AdicionarDog(props){
   const [addPreço, setAddPreço] = useState(0)
-  const listaDeAdicionais = [2.5,6,2,0,7,6]
+  const listaDeAdicionais = [3,8,3,0,15,8]
   const listaDeNomes = ['Salsicha', 'Calabresa', 'Creme cheddar', 'Molho', 'Coração', 'Bacon']
   const [listaAdicionados, setListaAdicionados] = useState([])
   const [numero, setNumero] = useState(1)
@@ -102,7 +102,7 @@ function AdicionarDog(props){
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
-                               <p className="ml-3 flex items-center text-sm "><strong>R$2,50</strong></p>
+                               <p className="ml-3 flex items-center text-sm "><strong>R$3,00</strong></p>
                                <div className="grid items-end justify-items-end">
                                <BotaoAdicionais onClickAddHandler={onClickAddHandler} lista= {listaAdicionados} index={'1'}/>
                                </div>
@@ -119,7 +119,7 @@ function AdicionarDog(props){
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
-                               <p className="ml-3 flex items-center text-sm "><strong>R$6,00</strong></p>
+                               <p className="ml-3 flex items-center text-sm "><strong>R$8,00</strong></p>
                                <div className="grid items-end justify-items-end">
                                <BotaoAdicionais onClickAddHandler={onClickAddHandler} lista= {listaAdicionados} index={'2'}/>
                                </div>
@@ -135,7 +135,7 @@ function AdicionarDog(props){
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
-                               <p className="ml-3 flex items-center text-sm "><strong>R$2,00</strong></p>
+                               <p className="ml-3 flex items-center text-sm "><strong>R$3,00</strong></p>
                                <div className="grid items-end justify-items-end">
                                <BotaoAdicionais onClickAddHandler={onClickAddHandler} lista= {listaAdicionados} index={'3'}/>
                                </div>
@@ -167,7 +167,7 @@ function AdicionarDog(props){
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
-                               <p className="ml-3 flex items-center text-sm "><strong>R$7,00</strong></p>
+                               <p className="ml-3 flex items-center text-sm "><strong>R$15,00</strong></p>
                                <div className="grid items-end justify-items-end">
                                <BotaoAdicionais onClickAddHandler={onClickAddHandler} lista= {listaAdicionados} index={'5'}/>
                                </div>
@@ -183,7 +183,7 @@ function AdicionarDog(props){
                            </div></div>
           
                            <div className="grid grid-cols-2 rounded-b-2xl shadow">
-                               <p className="ml-3 flex items-center text-sm "><strong>R$6,00</strong></p>
+                               <p className="ml-3 flex items-center text-sm "><strong>R$8,00</strong></p>
                                <div className="grid items-end justify-items-end">
                                <BotaoAdicionais onClickAddHandler={onClickAddHandler} lista= {listaAdicionados} index={'6'}/>
                                </div>

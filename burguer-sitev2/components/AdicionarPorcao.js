@@ -22,7 +22,7 @@ const cherry = Lilita_One({
 
 function AdicionarPorcao(props){
   const [addPreço, setAddPreço] = useState(0)
-  const listaDeAdicionais = [2,0]
+  const listaDeAdicionais = [3,0]
   const listaDeNomes = ['creme cheddar', 'molho']
   const [listaAdicionados, setListaAdicionados] = useState([])
   const [numero, setNumero] = useState(1)
@@ -95,7 +95,7 @@ function AdicionarPorcao(props){
                        </div></div>
       
                        <div className="grid grid-cols-2 rounded-b-2xl shadow">
-                           <p className="ml-3 flex items-center text-sm "><strong>R$2,00</strong></p>
+                           <p className="ml-3 flex items-center text-sm "><strong>R$3,00</strong></p>
                            <div className="grid items-end justify-items-end">
                            <BotaoAdicionais onClickAddHandler={onClickAddHandler} lista= {listaAdicionados} index={'1'}/>
                            </div>
