@@ -97,6 +97,38 @@
             android:layout_height="wrap_content"
             android:text="Acentos na impressão (experimental)" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Tamanho da letra da comanda"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgFonte"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbFonteNormal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Normal (cabe mais texto)" />
+
+            <RadioButton
+                android:id="@+id/rbFonteGrande"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Grande (letras mais altas)" />
+
+            <RadioButton
+                android:id="@+id/rbFonteExtra"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Extra grande (altas e largas)" />
+        </RadioGroup>
+
         <Button
             android:id="@+id/btnTestarImpressao"
             android:layout_width="match_parent"

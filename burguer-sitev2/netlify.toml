@@ -1,0 +1,9 @@
+# Configuração da Netlify. A Vercel ignora este arquivo, então o mesmo projeto roda nas duas.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Mesma versão do Node usada na Vercel (o build falhou com Node 16 antes).
+  NODE_VERSION = "18"
+  NPM_FLAGS = "--no-audit --no-fund"

@@ -21,6 +21,14 @@ final class Prefs {
     boolean acentos() { return sp.getBoolean("acentos", false); }
     boolean autoImprimir() { return sp.getBoolean("auto", true); }
 
+    /** Tamanho da letra da comanda: 0 normal, 1 grande, 2 extra grande. Padrão: grande. */
+    int tamanhoFonte() {
+        int t = sp.getInt("fonte", Receipt.GRANDE);
+        return t < Receipt.NORMAL || t > Receipt.EXTRA ? Receipt.GRANDE : t;
+    }
+
+    void salvarTamanhoFonte(int t) { sp.edit().putInt("fonte", t).apply(); }
+
     void salvar(String url, String senha, String loja, boolean acentos, boolean auto) {
         sp.edit()
                 .putString("url", url)

@@ -10,6 +10,7 @@ import android.provider.Settings;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.RadioGroup;
 import android.widget.EditText;
 import android.widget.TextView;
 
@@ -21,6 +22,7 @@ public class SettingsActivity extends BaseActivity {
     private Prefs prefs;
     private EditText etUrl, etSenha, etLoja;
     private CheckBox cbAuto, cbAcentos;
+    private RadioGroup rgFonte;
     private TextView tvImpressora;
     private Button btnTestarSite;
 
@@ -35,6 +37,7 @@ public class SettingsActivity extends BaseActivity {
         etLoja = (EditText) findViewById(R.id.etLoja);
         cbAuto = (CheckBox) findViewById(R.id.cbAuto);
         cbAcentos = (CheckBox) findViewById(R.id.cbAcentos);
+        rgFonte = (RadioGroup) findViewById(R.id.rgFonte);
         tvImpressora = (TextView) findViewById(R.id.tvImpressora);
         btnTestarSite = (Button) findViewById(R.id.btnTestarSite);
 
@@ -43,6 +46,8 @@ public class SettingsActivity extends BaseActivity {
         etLoja.setText(prefs.loja());
         cbAuto.setChecked(prefs.autoImprimir());
         cbAcentos.setChecked(prefs.acentos());
+        rgFonte.check(prefs.tamanhoFonte() == Receipt.NORMAL ? R.id.rbFonteNormal
+                : prefs.tamanhoFonte() == Receipt.EXTRA ? R.id.rbFonteExtra : R.id.rbFonteGrande);
         mostrarImpressora();
 
         btnTestarSite.setOnClickListener(new View.OnClickListener() {
@@ -81,6 +86,12 @@ public class SettingsActivity extends BaseActivity {
         String loja = etLoja.getText().toString().trim();
         prefs.salvar(etUrl.getText().toString().trim(), etSenha.getText().toString(),
                 loja.isEmpty() ? "Batat\u00e3o's" : loja, cbAcentos.isChecked(), cbAuto.isChecked());
+        prefs.salvarTamanhoFonte(tamanhoEscolhido());
+    }
+
+    private int tamanhoEscolhido() {
+        int id = rgFonte.getCheckedRadioButtonId();
+        return id == R.id.rbFonteNormal ? Receipt.NORMAL : id == R.id.rbFonteExtra ? Receipt.EXTRA : Receipt.GRANDE;
     }
 
     private void mostrarImpressora() {
@@ -165,6 +176,14 @@ public class SettingsActivity extends BaseActivity {
         d.text("--------------------------------");
         d.center("Se a primeira linha de n\u00fameros");
         d.center("ocupa a largura toda: OK.");
+        d.text("--------------------------------");
+        d.center("Amostra da comanda:");
+        int tam = prefs.tamanhoFonte();
+        boolean dw = tam >= Receipt.EXTRA, dh = tam >= Receipt.GRANDE;
+        int w = dw ? Doc.W_DOBRO : Doc.W;
+        for (String s : Fmt.lrWrap("2x Xis Salada", "R$ 55,00", w, "   ")) d.add(s, Doc.ESQ, false, dw, dh);
+        d.add("   + Bacon extra", Doc.ESQ, false, dw, dh);
+        d.add("   - SEM cebola", Doc.ESQ, true, dw, dh);
         final byte[] bytes = d.toEscPos(prefs.acentos());
         List<byte[]> um = new ArrayList<>();
         um.add(bytes);

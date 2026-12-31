@@ -247,7 +247,7 @@ public class MainActivity extends BaseActivity {
         });
         final boolean acentos = prefs.acentos();
         List<byte[]> trabalhos = new ArrayList<>();
-        for (Order p : ordenados) trabalhos.add(Receipt.build(p, prefs.loja()).toEscPos(acentos));
+        for (Order p : ordenados) trabalhos.add(Receipt.build(p, prefs.loja(), prefs.tamanhoFonte()).toEscPos(acentos));
 
         ocupado = true;
         status("Imprimindo " + ordenados.size() + " pedido(s)...");
@@ -273,7 +273,7 @@ public class MainActivity extends BaseActivity {
 
     // ---------- detalhe ----------
     private void mostrarPedido(final Order p) {
-        final Doc doc = Receipt.build(p, prefs.loja());
+        final Doc doc = Receipt.build(p, prefs.loja(), prefs.tamanhoFonte());
         TextView tv = new TextView(this);
         tv.setTypeface(Typeface.MONOSPACE);
         tv.setTextSize(13);

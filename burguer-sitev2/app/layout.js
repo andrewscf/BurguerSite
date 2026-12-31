@@ -30,6 +30,8 @@ export const metadata = {
   },
   appleWebApp: { capable: true, title: NEGOCIO.nome, statusBarStyle: 'default' },
   alternates: { canonical: '/' },
+  // Na cópia de reserva (BLOQUEAR_INDEXACAO=1) pede aos buscadores que não indexem.
+  ...(process.env.BLOQUEAR_INDEXACAO === '1' ? { robots: { index: false, follow: false } } : {}),
   title: `${NEGOCIO.nome} | Cardápio e pedidos online`,
   description: `Peça hambúrgueres, hot dogs e porções da ${NEGOCIO.nome} para entrega ou retirada.`,
   themeColor: '#17120D',
