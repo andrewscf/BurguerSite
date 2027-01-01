@@ -17,6 +17,7 @@ import { ChevronLeft } from 'lucide-react'
 import { Lilita_One } from 'next/font/google'
 import { CarouselDefault } from './CarouselDefault'
 import Cabecalho from './Cabecalho'
+import useCamadaVoltar from '../lib/camadaVoltar'
 
 const black = Lilita_One({
   subsets: ['latin'],
@@ -38,6 +39,9 @@ function Menu(props){
     function escolher(id){
       dispatch(storeControlActions.alterValorMenu(id))
     }
+
+    // Botão "voltar" do celular: de uma categoria, volta para o início.
+    useCamadaVoltar(valorMenu !== '', () => escolher(''))
 
     return <div className=' bg-creme'>
       {(valorMenu === '') && <Cabecalho/>}

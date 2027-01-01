@@ -13,6 +13,7 @@ import { storeSacolaActions } from '../store/storeSacola-slice'
 import { storeControlActions } from '../store/storeControl-slice'
 import { formatarPreco, linkWhatsApp, montarMensagemWhatsApp } from '../lib/pedido'
 import useMontado from '../lib/useMontado'
+import useCamadaVoltar from '../lib/camadaVoltar'
 
 const black = Lilita_One({
   subsets: ['latin'],
@@ -42,6 +43,9 @@ function Footer(){
     function fechar(){
       setTela('')
     }
+
+    // Botão "voltar" do celular fecha a sacola (ou a tela de envio).
+    useCamadaVoltar(tela !== '', fechar)
 
     function aoAbrirWhatsApp(){
       // Se o registro online falhou, só esvazia a sacola quando o cliente de fato mandou pelo WhatsApp.

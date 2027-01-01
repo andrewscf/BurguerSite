@@ -9,6 +9,7 @@ import Modal from './Modal'
 import { CATEGORIAS } from './categorias'
 import { NEGOCIO, BAIRROS, HORARIOS, DIAS_SEMANA, DESTAQUES, PROMOCOES, VEGETARIANOS } from '../lib/config'
 import { formatarPreco, linkWhatsApp } from '../lib/pedido'
+import useCamadaVoltar from '../lib/camadaVoltar'
 
 const titulo = Lilita_One({
     subsets: ['latin'],
@@ -47,6 +48,10 @@ function PaginaInicial(){
     const dadosAPI2 = useSelector(state => state.storeB.items)
     const imagens = useSelector(state => state.storeB.imagens)
     const voltar = () => setPagina('')
+
+    // Botão "voltar" do celular fecha o painel ou o item aberto.
+    useCamadaVoltar(Boolean(pagina), voltar)
+    useCamadaVoltar(Boolean(destaqueAberto), () => setDestaqueAberto(null))
 
     // "Mais pedidos": procura cada destaque do config.js no cardápio vindo do banco.
     const destaques = DESTAQUES.map(({ categoria, id }) => {

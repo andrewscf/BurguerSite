@@ -11,6 +11,7 @@ import { Lilita_One } from 'next/font/google'
 import PaginaInicial from './PaginaInicial'
 import { TimerResetIcon } from 'lucide-react'
 import { formatarPreco } from '../lib/pedido'
+import useCamadaVoltar from '../lib/camadaVoltar'
 
 const cherry = Lilita_One({
   subsets: ['latin'],
@@ -23,6 +24,9 @@ function DisplayMenu(){
     const valorMenu = useSelector(state => state.storeControl.valorMenu)
     const dadosAPI2 = useSelector(state => state.storeB.items)
     const imagens = useSelector(state => state.storeB.imagens)
+
+    // Botão "voltar" do celular: com um item aberto, fecha o item.
+    useCamadaVoltar(Boolean(itemAberto && itemAberto.categoria === valorMenu), () => setItemAberto(null))
 
     if (valorMenu === 'bebidas') {
         const bebidas = dadosAPI2[0].bebidas.map((item) => ({ ...item }))
